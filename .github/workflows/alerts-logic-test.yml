@@ -1,4 +1,3 @@
-
 name: Crypto Alerts - Test logiki
 
 on:
@@ -10,6 +9,7 @@ on:
       - 'alerts.py'
       - 'storage.py'
       - '.github/workflows/alerts-logic-test.yml'
+      - '.github/workflows/crypto-alerts-live.yml'
 
 permissions:
   contents: read
