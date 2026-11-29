@@ -108,6 +108,10 @@
             {
                 "timestamp": 1795936557.0,
                 "price": 0.004212
+            },
+            {
+                "timestamp": 1795936862.0,
+                "price": 0.004212
             }
         ],
         "alert_levels": {
@@ -241,6 +245,10 @@
             },
             {
                 "timestamp": 1795936557.0,
+                "price": 0.04598
+            },
+            {
+                "timestamp": 1795936862.0,
                 "price": 0.04598
             }
         ],
@@ -376,6 +384,10 @@
             {
                 "timestamp": 1795936557.0,
                 "price": 0.008571
+            },
+            {
+                "timestamp": 1795936862.0,
+                "price": 0.008571
             }
         ],
         "alert_levels": {
@@ -510,6 +522,10 @@
             {
                 "timestamp": 1795936557.0,
                 "price": 0.235
+            },
+            {
+                "timestamp": 1795936862.0,
+                "price": 0.2355
             }
         ],
         "alert_levels": {
@@ -644,6 +660,10 @@
             {
                 "timestamp": 1795936557.0,
                 "price": 0.0002913
+            },
+            {
+                "timestamp": 1795936862.0,
+                "price": 0.0002915
             }
         ],
         "alert_levels": {
@@ -774,6 +794,10 @@
             {
                 "timestamp": 1795936557.0,
                 "price": 0.008776
+            },
+            {
+                "timestamp": 1795936862.0,
+                "price": 0.008814
             }
         ],
         "alert_levels": {
