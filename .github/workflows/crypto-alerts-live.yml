@@ -10,8 +10,7 @@ on:
   repository_dispatch:
     types: [crypto_alerts_tick]
   schedule:
-    # Przesunięcie poza granice pięciominutowych okien zmniejsza ryzyko
-    # opóźnień harmonogramu GitHub Actions w godzinach dużego obciążenia.
+    # Zapasowy wyzwalacz; właściwy rytm utrzymuje łańcuch repository_dispatch.
     - cron: '2-59/5 * * * *'
 
 concurrency:
@@ -26,6 +25,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
+      - name: Zapisz początek przebiegu
+        run: echo "RUN_STARTED_AT=$(date +%s)" >> "$GITHUB_ENV"
+
       - name: Pobierz repozytorium
         uses: actions/checkout@v4
         with:
@@ -59,3 +61,67 @@ jobs:
             git pull --rebase origin main
             git push
           fi
+
+      # GitHub może pomijać lub opóźniać schedule. Każdy przebieg uruchamia
+      # następny przez repository_dispatch, używając wbudowanego GITHUB_TOKEN.
+      # Wyjątek dla repository_dispatch pozwala GITHUB_TOKEN uruchomić workflow.
+      - name: Utrzymaj monitoring co 5 minut
+        if: ${{ always() && !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import time
+          import urllib.error
+          import urllib.request
+
+          started_at = int(os.environ["RUN_STARTED_AT"])
+          target_at = started_at + 300
+          delay = max(0, target_at - int(time.time()))
+          print(f"Następny przebieg za {delay} s (interwał 300 s od startu).")
+          if delay:
+              time.sleep(delay)
+
+          repository = os.environ["GITHUB_REPOSITORY"]
+          run_id = os.environ["GITHUB_RUN_ID"]
+          url = f"https://api.github.com/repos/{repository}/dispatches"
+          payload = {
+              "event_type": "crypto_alerts_tick",
+              "client_payload": {
+                  "source": "self-scheduler",
+                  "parent_run_id": run_id
+              }
+          }
+          request = urllib.request.Request(
+              url,
+              data=json.dumps(payload).encode("utf-8"),
+              headers={
+                  "Accept": "application/vnd.github+json",
+                  "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                  "Content-Type": "application/json",
+                  "X-GitHub-Api-Version": "2022-11-28",
+                  "User-Agent": "crypto-alerts-self-scheduler"
+              },
+              method="POST"
+          )
+
+          try:
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  status = response.status
+          except urllib.error.HTTPError as error:
+              body = error.read().decode("utf-8", "replace")
+              print(f"repository_dispatch HTTP {error.code}: {body[:500]}")
+              raise
+
+          if status != 204:
+              raise RuntimeError(
+                  f"repository_dispatch zwrócił nieoczekiwany HTTP {status}"
+              )
+
+          print(
+              f"repository_dispatch HTTP 204 — następny przebieg przyjęty. "
+              f"Poprzedni run: {run_id}"
+          )
+          PY
