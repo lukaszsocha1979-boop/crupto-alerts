@@ -7,6 +7,7 @@ import os
 import re
 import time
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from difflib import SequenceMatcher
 from urllib.parse import quote_plus, urlsplit, urlunsplit
 
