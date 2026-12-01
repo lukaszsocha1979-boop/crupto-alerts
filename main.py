@@ -53,7 +53,7 @@ def main():
         if alerts:
             messages.append(alerts)
 
-        news = get_news()
+        news = get_news(pending_storage)
         if news:
             if isinstance(news, list):
                 messages.extend(news)
