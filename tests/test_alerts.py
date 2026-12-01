@@ -18,6 +18,11 @@ class PriceAlertTests(unittest.TestCase):
         self.assertTrue(alerts._valid_level(48))
         self.assertTrue(alerts._valid_level(42))
 
+    def test_price_formatting_adapts_to_token_price_scale(self):
+        self.assertEqual(alerts._format_price(110.0), "$110")
+        self.assertEqual(alerts._format_price(0.01234567), "$0.012346")
+        self.assertEqual(alerts._format_price(0.000123456789), "$0.00012346")
+
     def test_new_price_threshold_is_sent_immediately(self):
         now = 2_000_000_000
         state = {
@@ -38,6 +43,7 @@ class PriceAlertTests(unittest.TestCase):
         self.assertIn("ZEUS", message)
         self.assertIn("+10.00%", message)
         self.assertIn("próg 9%", message)
+        self.assertIn("Cena: $110", message)
 
     def test_opposite_directions_have_separate_levels(self):
         level, signal = alerts._update_alert_level(None, 42, None, 1000)
