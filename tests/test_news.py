@@ -1,0 +1,64 @@
+import unittest
+from unittest.mock import patch
+
+import news
+
+
+class NewsDeduplicationTests(unittest.TestCase):
+    def test_same_item_is_sent_only_once(self):
+        item = {
+            "symbol": "PYTH",
+            "title": "Pyth Network announces new integration",
+            "link": "https://example.com/story?utm_source=rss",
+            "published": "Tue, 01 Dec 2026 10:00:00 GMT",
+            "description": "New integration announced",
+            "kind": "NEWS",
+        }
+        storage = {}
+        with patch.object(news, "_fetch_rss", return_value=[item]), patch.object(
+            news, "_fetch_unlocks", return_value=[]
+        ):
+            first = news.get_news(storage)
+            second = news.get_news(storage)
+        self.assertEqual(len(first), 1)
+        self.assertEqual(second, [])
+
+    def test_syndicated_duplicate_title_is_suppressed(self):
+        storage = {"news_seen": [{
+            "id": "old", "symbol": "JUP",
+            "title": "jupiter announces major protocol integration",
+            "url": "https://different.example/story", "ts": 1796120000,
+        }]}
+        item = {
+            "symbol": "JUP",
+            "title": "Jupiter announces major protocol integration!",
+            "link": "https://another.example/article",
+            "published": "Tue, 01 Dec 2026 10:00:00 GMT",
+            "description": "", "kind": "NEWS",
+        }
+        with patch.object(news, "_fetch_rss", return_value=[item]), patch.object(
+            news, "_fetch_unlocks", return_value=[]
+        ):
+            result = news.get_news(storage)
+        self.assertEqual(result, [])
+
+    def test_unlock_is_rendered_and_remembered(self):
+        event = {
+            "symbol": "W", "title": "Unlock W — 2026-12-10 12:00 UTC",
+            "link": "https://cryptorank.io/price/w/vesting",
+            "published": "2026-12-10 12:00 UTC",
+            "description": "Tokeny: 1000000 | Wartość USD: 50000",
+            "kind": "UNLOCK",
+        }
+        storage = {}
+        with patch.object(news, "_fetch_rss", return_value=[]), patch.object(
+            news, "_fetch_unlocks", return_value=[event]
+        ):
+            result = news.get_news(storage)
+        self.assertEqual(len(result), 1)
+        self.assertIn("UNLOCK", result[0])
+        self.assertEqual(len(storage["news_seen"]), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
