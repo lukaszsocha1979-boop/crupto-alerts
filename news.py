@@ -110,7 +110,7 @@ def _impact(title, description):
 
 
 def _is_relevant(symbol, title, description=""):
-    """Reject Google News matches caused by ambiguous ticker symbols."""
+    """Reject ambiguous ticker matches and generic token quote pages."""
     text = _normalise(title + " " + description)
     rules = {
         "ZEUS": ("zeus network", "zeus crypto", "zeus token"),
@@ -120,8 +120,23 @@ def _is_relevant(symbol, title, description=""):
         "SKR": ("seeker", "skr token", "skr crypto"),
         "MEW": ("cat in a dogs world", "mew token", "mew crypto"),
     }
-    return any(term in text for term in rules.get(symbol, (symbol.lower(),)))
+    if not any(term in text for term in rules.get(symbol, (symbol.lower(),))):
+        return False
 
+    title_text = _normalise(title)
+    noise_phrases = (
+        "convert", "converter", "currency converter", "calculator",
+        "live price", "price today", "price chart", "price market cap",
+        "market cap chart", "token price", "coin price", "przelicz",
+        "konwertuj", "kurs wymiany", "wykres na zywo",
+    )
+    if any(phrase in title_text for phrase in noise_phrases):
+        return False
+    if symbol == "MEW" and any(term in title_text for term in (
+        "price", "market cap", "chart", "coin price", "cena", "wykres"
+    )):
+        return False
+    return True
 
 def _fetch_rss(symbol, query):
     response = requests.get(
