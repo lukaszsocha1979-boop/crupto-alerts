@@ -1108,6 +1108,10 @@
             {
                 "timestamp": 1796142483.0,
                 "price": 0.003677
+            },
+            {
+                "timestamp": 1796142785.0,
+                "price": 0.003874
             }
         ],
         "alert_levels": {
@@ -2251,6 +2255,10 @@
             {
                 "timestamp": 1796142483.0,
                 "price": 0.04825
+            },
+            {
+                "timestamp": 1796142785.0,
+                "price": 0.04819
             }
         ],
         "alert_levels": {
@@ -3392,6 +3400,10 @@
             {
                 "timestamp": 1796142483.0,
                 "price": 0.009247
+            },
+            {
+                "timestamp": 1796142785.0,
+                "price": 0.009247
             }
         ],
         "alert_levels": {
@@ -4531,6 +4543,10 @@
             {
                 "timestamp": 1796142483.0,
                 "price": 0.2472
+            },
+            {
+                "timestamp": 1796142785.0,
+                "price": 0.2469
             }
         ],
         "alert_levels": {
@@ -5670,6 +5686,10 @@
             {
                 "timestamp": 1796142483.0,
                 "price": 0.0003071
+            },
+            {
+                "timestamp": 1796142785.0,
+                "price": 0.0003075
             }
         ],
         "alert_levels": {
@@ -6805,6 +6825,10 @@
             {
                 "timestamp": 1796142483.0,
                 "price": 0.009528
+            },
+            {
+                "timestamp": 1796142785.0,
+                "price": 0.009585
             }
         ],
         "alert_levels": {
@@ -7088,6 +7112,13 @@
             "title": "jupiter perp dex momentum builds on solana blockchain news",
             "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFAxRERXM2tNRDBMWWEwbXNCR2VEdDRJanJYMlgtRWJpOUt3NnR4S2dvRXJsYXNDekMzcjBHUWZsMmdYVGlIMDNnbm1aazJZZDI4TjhtSW1pcl9yNFlEV1pBMnJKbFBUMVQxSUR5RUM1Vzh3Uk1LcjFQa0FJY2tyQQ",
             "ts": 1796140628.3697228
+        },
+        {
+            "id": "1f5f00edd175929a3561e277eac76ffafa3bd0cf6204737d92762ffa9682f549",
+            "symbol": "W",
+            "title": "precio de terra classic usd wormhole hoy binance",
+            "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9DYV9TMDE0WURVb2s4TzVoM010R2E5bWx1MGxOS2dHRXJBaTUwQ0J6ZjNTZnNYWGFyajlNdjNIUVN3Y3BlS0RybFZ3MzFWLW16WWpCelA4bExEc1hoU09V",
+            "ts": 1796142787.5594063
         }
     ]
 }
