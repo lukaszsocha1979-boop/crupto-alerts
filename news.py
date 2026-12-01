@@ -109,6 +109,20 @@ def _impact(title, description):
     return "DO WERYFIKACJI"
 
 
+def _is_relevant(symbol, title, description=""):
+    """Reject Google News matches caused by ambiguous ticker symbols."""
+    text = _normalise(title + " " + description)
+    rules = {
+        "ZEUS": ("zeus network", "zeus crypto", "zeus token"),
+        "PYTH": ("pyth",),
+        "W": ("wormhole",),
+        "JUP": ("jupiter", "jup token", "jup crypto"),
+        "SKR": ("seeker", "skr token", "skr crypto"),
+        "MEW": ("cat in a dogs world", "mew token", "mew crypto"),
+    }
+    return any(term in text for term in rules.get(symbol, (symbol.lower(),)))
+
+
 def _fetch_rss(symbol, query):
     response = requests.get(
         RSS_URL.format(quote_plus(query)),
@@ -121,11 +135,12 @@ def _fetch_rss(symbol, query):
     for node in root.findall(".//item"):
         title = _clean(node.findtext("title", ""))
         link = _clean(node.findtext("link", ""))
-        if title and link:
+        description = _clean(node.findtext("description", ""))
+        if title and link and _is_relevant(symbol, title, description):
             results.append({
                 "symbol": symbol, "title": title, "link": link,
                 "published": _clean(node.findtext("pubDate", "")),
-                "description": _clean(node.findtext("description", "")),
+                "description": description,
                 "kind": "NEWS",
             })
     return results
