@@ -35,6 +35,11 @@ class NewsDeduplicationTests(unittest.TestCase):
         self.assertFalse(news._is_relevant("W", "Wormhole currency converter"))
         self.assertFalse(news._is_relevant("W", "Przelicz 0,1 UAH na W (tunnel czasoprzestrzenny)"))
 
+    def test_repetitive_price_headlines_are_filtered_for_all_tokens(self):
+        self.assertFalse(news._is_relevant("JUP", "Oto dlaczego cena Jupiter rośnie - Binance"))
+        self.assertFalse(news._is_relevant("MEW", "Kot w psim świecie Cena MEW dzisiaj - CryptoRank"))
+        self.assertFalse(news._is_relevant("PYTH", "Pyth price chart and market cap"))
+
     def test_same_item_is_sent_only_once(self):
         item = {
             "symbol": "PYTH",
