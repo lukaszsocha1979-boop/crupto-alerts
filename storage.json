@@ -6,10 +6,6 @@
         "last_down_alert": null,
         "price_history": [
             {
-                "timestamp": 1796025971.0,
-                "price": 0.004163
-            },
-            {
                 "timestamp": 1796026279.0,
                 "price": 0.004163
             },
@@ -1108,28 +1104,37 @@
             {
                 "timestamp": 1796112889.0,
                 "price": 0.0039
+            },
+            {
+                "timestamp": 1796113196.0,
+                "price": 0.003823
             }
         ],
         "alert_levels": {
             "15m": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             },
             "30m": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             },
             "1h": {
                 "up": 9.0,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             },
             "4h": {
                 "up": 9.0,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             },
             "1d": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             }
         }
     },
@@ -1139,10 +1144,6 @@
         "last_up_alert": null,
         "last_down_alert": 11,
         "price_history": [
-            {
-                "timestamp": 1796025971.0,
-                "price": 0.04517
-            },
             {
                 "timestamp": 1796026279.0,
                 "price": 0.04517
@@ -2242,28 +2243,37 @@
             {
                 "timestamp": 1796112889.0,
                 "price": 0.04779
+            },
+            {
+                "timestamp": 1796113196.0,
+                "price": 0.04775
             }
         ],
         "alert_levels": {
             "15m": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             },
             "30m": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             },
             "1h": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             },
             "4h": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             },
             "1d": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             }
         }
     },
@@ -2273,10 +2283,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796025971.0,
-                "price": 0.008857
-            },
             {
                 "timestamp": 1796026279.0,
                 "price": 0.008857
@@ -3376,6 +3382,10 @@
             {
                 "timestamp": 1796112889.0,
                 "price": 0.009076
+            },
+            {
+                "timestamp": 1796113196.0,
+                "price": 0.009076
             }
         ],
         "alert_levels": {
@@ -3393,11 +3403,13 @@
             },
             "4h": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             },
             "1d": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             }
         }
     },
@@ -3407,10 +3419,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796025971.0,
-                "price": 0.2474
-            },
             {
                 "timestamp": 1796026279.0,
                 "price": 0.2473
@@ -4510,6 +4518,10 @@
             {
                 "timestamp": 1796112889.0,
                 "price": 0.2432
+            },
+            {
+                "timestamp": 1796113196.0,
+                "price": 0.2435
             }
         ],
         "alert_levels": {
@@ -4519,19 +4531,23 @@
             },
             "30m": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             },
             "1h": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             },
             "4h": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             },
             "1d": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             }
         }
     },
@@ -4541,10 +4557,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796025971.0,
-                "price": 0.000299
-            },
             {
                 "timestamp": 1796026279.0,
                 "price": 0.0002997
@@ -5644,37 +5656,42 @@
             {
                 "timestamp": 1796112889.0,
                 "price": 0.0003046
+            },
+            {
+                "timestamp": 1796113196.0,
+                "price": 0.0003043
             }
         ],
         "alert_levels": {
             "15m": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             },
             "30m": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             },
             "1h": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             },
             "4h": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             },
             "1d": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             }
         }
     },
     "SKR": {
         "price_history": [
-            {
-                "timestamp": 1796025971.0,
-                "price": 0.009291
-            },
             {
                 "timestamp": 1796026279.0,
                 "price": 0.009298
@@ -6774,28 +6791,37 @@
             {
                 "timestamp": 1796112889.0,
                 "price": 0.009799
+            },
+            {
+                "timestamp": 1796113196.0,
+                "price": 0.009799
             }
         ],
         "alert_levels": {
             "15m": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             },
             "30m": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             },
             "1h": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             },
             "4h": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             },
             "1d": {
                 "up": null,
-                "down": null
+                "down": null,
+                "last_alert_at": {}
             }
         },
         "start_volume": 59305.03
