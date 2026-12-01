@@ -42,14 +42,21 @@ class _TextExtractor(HTMLParser):
 
 
 def _clean(value):
-    """Remove HTML markup from RSS text and return readable plain text."""
+    """Decode RSS entities, strip embedded HTML, and return readable plain text."""
+    raw = value or ""
+    # Google News descriptions may contain HTML encoded once or twice.
+    for _ in range(2):
+        decoded = html.unescape(raw)
+        if decoded == raw:
+            break
+        raw = decoded
     parser = _TextExtractor()
     try:
-        parser.feed(value or "")
+        parser.feed(raw)
         parser.close()
         text = " ".join(parser.parts)
     except Exception:
-        text = re.sub(r"<[^>]*>", " ", value or "")
+        text = re.sub(r"<[^>]*>", " ", raw)
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
 
@@ -221,11 +228,11 @@ def get_news(storage=None):
         if not is_unlock:
             display_title = _translate_to_polish(item["title"])
             display_description = _translate_to_polish(item["description"][:500])
-        message = "{} | {}\\n<b>{}</b>\\n{}".format(
+        message = "{} | {}\n<b>{}</b>\n{}".format(
             label, item["symbol"], html.escape(display_title), html.escape(impact)
         )
         if display_description:
-            message += "\\n" + html.escape(display_description[:500])
+            message += "\n" + html.escape(display_description[:500])
         source_url = item["link"]
         if source_url.startswith(("https://", "http://")):
             message += '\nŹródło: <a href="{}">Otwórz artykuł</a>'.format(
