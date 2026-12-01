@@ -140,6 +140,30 @@ def _is_relevant(symbol, title, description=""):
     )
     if any(phrase in title_text for phrase in noise_phrases):
         return False
+
+    # Filter pure market-performance commentary. Keep headlines that also report
+    # a concrete project development (launch, integration, expansion, etc.).
+    market_move_phrases = (
+        "drops", "fell", "falls", "declines", "down ", "selloff",
+        "market pullback", "market downturn", "amid weak crypto",
+        "rises", "rose", "surges", "gains", "jumps", "up ",
+        "spada", "spadla", "spadek", "w dol", "traci",
+        "rosnie", "wzrosla", "wzrost ceny", "zyskuje",
+        "odbicie rynku", "wycofanie rynku", "slabego rynku",
+    )
+    project_event_phrases = (
+        "announce", "launch", "introduc", "integrat", "partnership",
+        "expansion", "expands", "adoption", "upgrade", "mainnet",
+        "testnet", "listing", "funding", "investment", "acquisition",
+        "new service", "new product", "new market", "rollout",
+        "uruchamia", "wprowadza", "partnerstwo", "integracja",
+        "rozszerza", "ekspansja", "wdrozenie", "aktualizacja",
+        "nowa usluga", "nowy produkt", "nowy rynek",
+    )
+    has_market_move = any(phrase in title_text for phrase in market_move_phrases)
+    has_project_event = any(phrase in title_text for phrase in project_event_phrases)
+    if has_market_move and not has_project_event:
+        return False
     return True
 
 def _fetch_rss(symbol, query):
