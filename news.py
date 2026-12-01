@@ -256,6 +256,39 @@ def _is_recent_news(item, now=None):
     )
 
 
+_TITLE_STOPWORDS = {
+    "a", "an", "and", "as", "amid", "at", "by", "for", "from", "in",
+    "its", "of", "on", "the", "to", "with", "now", "own", "new",
+    "crypto", "token", "tokens", "coin", "network", "today", "report",
+    "reports", "offers", "offering", "up", "down", "price", "market",
+}
+
+
+def _same_story_title(first, second):
+    first_norm = _normalise(first)
+    second_norm = _normalise(second)
+    if not first_norm or not second_norm:
+        return False
+    if SequenceMatcher(None, first_norm, second_norm).ratio() >= 0.82:
+        return True
+
+    first_words = {
+        word for word in first_norm.split()
+        if word not in _TITLE_STOPWORDS and not word.isdigit() and len(word) > 2
+    }
+    second_words = {
+        word for word in second_norm.split()
+        if word not in _TITLE_STOPWORDS and not word.isdigit() and len(word) > 2
+    }
+    shared = first_words & second_words
+    # Syndicated headlines often paraphrase the same event. Require several
+    # distinctive shared terms and substantial overlap with the shorter title.
+    if len(shared) >= 4 and min(len(first_words), len(second_words)) > 0:
+        overlap = len(shared) / min(len(first_words), len(second_words))
+        return overlap >= 0.50
+    return False
+
+
 def _duplicate(item, seen):
     url = _canonical(item["link"])
     title = _normalise(item["title"])
@@ -263,7 +296,7 @@ def _duplicate(item, seen):
         if old.get("id") == item["id"] or (url and old.get("url") == url):
             return True
         if old.get("symbol") == item["symbol"]:
-            if title and SequenceMatcher(None, title, old.get("title", "")).ratio() >= 0.90:
+            if _same_story_title(title, old.get("title", "")):
                 return True
     return False
 
