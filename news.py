@@ -50,7 +50,7 @@ def _clean(value):
         text = " ".join(parser.parts)
     except Exception:
         text = re.sub(r"<[^>]*>", " ", value or "")
-    return re.sub(r"\\s+", " ", html.unescape(text)).strip()
+    return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
 
 def _normalise(value):
@@ -68,6 +68,27 @@ def _canonical(url):
 def _identifier(item):
     raw = "{}|{}|{}".format(item["symbol"], _normalise(item["title"]), _canonical(item["link"]))
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+
+def _translate_to_polish(text):
+    """Translate a short news string to Polish; fall back to source text on error."""
+    text = _clean(text)
+    if not text:
+        return ""
+    try:
+        response = requests.get(
+            "https://translate.googleapis.com/translate_a/single",
+            params={"client": "gtx", "sl": "auto", "tl": "pl", "dt": "t", "q": text},
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=12,
+        )
+        response.raise_for_status()
+        payload = response.json()
+        translated = "".join(part[0] for part in payload[0] if part and part[0])
+        return translated.strip() or text
+    except (requests.RequestException, ValueError, TypeError, IndexError, KeyError):
+        return text
 
 
 def _impact(title, description):
@@ -195,18 +216,23 @@ def get_news(storage=None):
         impact = "DANE O ZAPOWIEDZI UNLOCKU" if is_unlock else _impact(
             item["title"], item["description"]
         )
-        message = "{} | {}\n<b>{}</b>\n{}".format(
-            label, item["symbol"], html.escape(item["title"]), html.escape(impact)
+        display_title = item["title"]
+        display_description = item["description"]
+        if not is_unlock:
+            display_title = _translate_to_polish(item["title"])
+            display_description = _translate_to_polish(item["description"][:500])
+        message = "{} | {}\\n<b>{}</b>\\n{}".format(
+            label, item["symbol"], html.escape(display_title), html.escape(impact)
         )
-        if item["description"]:
-            message += "\n" + html.escape(item["description"][:500])
+        if display_description:
+            message += "\\n" + html.escape(display_description[:500])
         source_url = item["link"]
         if source_url.startswith(("https://", "http://")):
-            message += '\\nŹródło: <a href="{}">Otwórz artykuł</a>'.format(
+            message += '\nŹródło: <a href="{}">Otwórz artykuł</a>'.format(
                 html.escape(source_url, quote=True)
             )
         else:
-            message += "\\nŹródło: " + html.escape(source_url)
+            message += "\nŹródło: " + html.escape(source_url)
         messages.append(message)
         seen.append({
             "id": item["id"], "symbol": item["symbol"],
