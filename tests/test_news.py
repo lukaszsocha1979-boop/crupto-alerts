@@ -127,6 +127,31 @@ class NewsDeduplicationTests(unittest.TestCase):
         self.assertEqual(len(first), 1)
         self.assertEqual(second, [])
 
+    def test_paraphrased_same_wormhole_story_is_suppressed(self):
+        storage = {"news_seen": [{
+            "id": "old", "symbol": "W",
+            "title": "wormhole launches in house bug bounty platform offers up to 500 000 usdc bloomingbit",
+            "url": "https://different.example/story", "ts": 1796120000,
+        }]}
+        item = {
+            "symbol": "W",
+            "title": "Wormhole launches its own bug bounty platform and reports now cost W tokens - Crypto Briefing",
+            "link": "https://another.example/article",
+            "published": "Tue, 01 Dec 2026 10:00:00 GMT",
+            "description": "", "kind": "NEWS",
+        }
+        with patch.object(news, "_fetch_rss", return_value=[item]), patch.object(
+            news, "_fetch_unlocks", return_value=[]
+        ):
+            result = news.get_news(storage)
+        self.assertEqual(result, [])
+
+    def test_different_wormhole_developments_are_not_merged(self):
+        self.assertFalse(news._same_story_title(
+            "Wormhole launches bug bounty platform",
+            "Wormhole announces new cross-chain integration",
+        ))
+
     def test_syndicated_duplicate_title_is_suppressed(self):
         storage = {"news_seen": [{
             "id": "old", "symbol": "JUP",
