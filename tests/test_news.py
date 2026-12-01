@@ -5,6 +5,10 @@ import news
 
 
 class NewsDeduplicationTests(unittest.TestCase):
+    def test_rss_html_description_is_cleaned(self):
+        raw = '<a href="https://example.com">Read article</a><font color="#6f6f6f">KuCoin</font>'
+        self.assertEqual(news._clean(raw), "Read article KuCoin")
+
     def test_same_item_is_sent_only_once(self):
         item = {
             "symbol": "PYTH",
