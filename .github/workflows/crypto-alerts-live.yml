@@ -61,6 +61,9 @@ jobs:
           git reset --mixed origin/main
           cp /tmp/storage-merged.json storage.json
           git add storage.json
+          # Runner nie ma domyślnej tożsamości Git; ustaw ją przed commitem historii.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if git diff --cached --quiet; then
             echo "Brak zmian w storage.json."
           else
