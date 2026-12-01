@@ -156,10 +156,17 @@ def get_news(storage=None):
         print("[UNLOCK] CryptoRank error: {}".format(type(exc).__name__))
 
     fresh = []
+    batch_seen = list(seen)
     for item in candidates:
         item["id"] = _identifier(item)
-        if not _duplicate(item, seen):
+        if not _duplicate(item, batch_seen):
             fresh.append(item)
+            # Collapse duplicates across different RSS queries in this same run.
+            batch_seen.append({
+                "id": item["id"], "symbol": item["symbol"],
+                "title": _normalise(item["title"]), "url": _canonical(item["link"]),
+                "ts": time.time(),
+            })
     fresh.sort(key=lambda x: (x["kind"] == "UNLOCK", x["published"]), reverse=True)
 
     messages = []
