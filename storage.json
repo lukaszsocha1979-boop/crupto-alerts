@@ -6,14 +6,6 @@
         "last_down_alert": null,
         "price_history": [
             {
-                "timestamp": 1796045046.0,
-                "price": 0.003935
-            },
-            {
-                "timestamp": 1796045355.0,
-                "price": 0.003935
-            },
-            {
                 "timestamp": 1796045666.0,
                 "price": 0.003935
             },
@@ -1100,6 +1092,10 @@
             {
                 "timestamp": 1796131994.0,
                 "price": 0.003654
+            },
+            {
+                "timestamp": 1796132614.0,
+                "price": 0.003571
             }
         ],
         "alert_levels": {
@@ -1140,14 +1136,6 @@
         "last_up_alert": null,
         "last_down_alert": 11,
         "price_history": [
-            {
-                "timestamp": 1796045046.0,
-                "price": 0.04455
-            },
-            {
-                "timestamp": 1796045355.0,
-                "price": 0.0445
-            },
             {
                 "timestamp": 1796045666.0,
                 "price": 0.04451
@@ -2235,6 +2223,10 @@
             {
                 "timestamp": 1796131994.0,
                 "price": 0.04803
+            },
+            {
+                "timestamp": 1796132614.0,
+                "price": 0.04788
             }
         ],
         "alert_levels": {
@@ -2273,14 +2265,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796045046.0,
-                "price": 0.00898
-            },
-            {
-                "timestamp": 1796045355.0,
-                "price": 0.00898
-            },
             {
                 "timestamp": 1796045666.0,
                 "price": 0.008917
@@ -3368,6 +3352,10 @@
             {
                 "timestamp": 1796131994.0,
                 "price": 0.009184
+            },
+            {
+                "timestamp": 1796132614.0,
+                "price": 0.009163
             }
         ],
         "alert_levels": {
@@ -3404,14 +3392,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796045046.0,
-                "price": 0.2394
-            },
-            {
-                "timestamp": 1796045355.0,
-                "price": 0.2391
-            },
             {
                 "timestamp": 1796045666.0,
                 "price": 0.2396
@@ -4499,6 +4479,10 @@
             {
                 "timestamp": 1796131994.0,
                 "price": 0.2451
+            },
+            {
+                "timestamp": 1796132614.0,
+                "price": 0.2449
             }
         ],
         "alert_levels": {
@@ -4535,14 +4519,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796045046.0,
-                "price": 0.0003
-            },
-            {
-                "timestamp": 1796045355.0,
-                "price": 0.0002996
-            },
             {
                 "timestamp": 1796045666.0,
                 "price": 0.0002997
@@ -5630,6 +5606,10 @@
             {
                 "timestamp": 1796131994.0,
                 "price": 0.0003072
+            },
+            {
+                "timestamp": 1796132614.0,
+                "price": 0.0003068
             }
         ],
         "alert_levels": {
@@ -5662,14 +5642,6 @@
     },
     "SKR": {
         "price_history": [
-            {
-                "timestamp": 1796045046.0,
-                "price": 0.009281
-            },
-            {
-                "timestamp": 1796045355.0,
-                "price": 0.009268
-            },
             {
                 "timestamp": 1796045666.0,
                 "price": 0.009229
@@ -6757,6 +6729,10 @@
             {
                 "timestamp": 1796131994.0,
                 "price": 0.009624
+            },
+            {
+                "timestamp": 1796132614.0,
+                "price": 0.009623
             }
         ],
         "alert_levels": {
@@ -6928,6 +6904,41 @@
             "title": "solana s seeker phone coming in early august along with skr token coindesk",
             "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWmg1di1vYkNPWHpqblFqWmltd2g4YlVJX0x4YWVkQ3VjdFVPLXZBM3lfcTFHanZpN05JanVKekhiRjdtSWpKQzNmOWhzdm9HR3hCZ1JPYmQxVjB4cFBNdURLZWlCWjBkT0xiWnRvQ2VwLUFRRW9lUFk3UFlKYnh5R3RwclBoM3RfRUpRZVhPQ3V5VDFGNWdwUGZpWnZiUXZoY3hKZVJtSXIxZw",
             "ts": 1796131996.6606085
+        },
+        {
+            "id": "b38ad815fab92bd3b960652ef90db3fec17e6982572633ae3932921d00d7d985",
+            "symbol": "JUP",
+            "title": "jupiter jup surges 6 33 amid bullish tokenomics news coinmarketcap",
+            "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1Gc0w4NlZkOV9mWVRSZUlvbTZtVWpWWmhOaUNjVnJ1SVQyd25YaFZSMXJCcUlDRjdGcXNFR0lGY2ZPTE1vc29fNU1DUEhHM1VEU2p1Q2RDcWc1UEZrRFFBbzdXYjlkc1dsWl9fUWdrb2I",
+            "ts": 1796132617.2778451
+        },
+        {
+            "id": "9292c488adbc9eb8591afd725f89a4293652e14bd1e3c26a670f00bef1cd95e3",
+            "symbol": "SKR",
+            "title": "solana s new seeker phone ships with skr token as economic engine cryptoslate",
+            "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPMEgyT1dsZFFkc18zLWdLRDJOUkx2VUg0dzZSRzZXOGVvU1Zsd2UwVUtTT3A4UTlhQWh4dXl2M0Rya2xCUEFCOTZIWVc0X052akkyM0FNWDI1dWVGWjA1U1J0R21aTk9WRzI2RUFDd0JyX0ZxNXMya0ZERWVVa2FoSEVGUHVmR2Nuc2lkR0pGU2s0TmM",
+            "ts": 1796132617.2778451
+        },
+        {
+            "id": "29c4e49124f1c5c93cc33c8799013116505abfd344e47af38a93a09fa6e4a201",
+            "symbol": "SKR",
+            "title": "solana mobile unveils skr token plans confirms seeker shipping date the block",
+            "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPWmJTUjJVMi1SRzQ5bjlfTlI3MGdJcDlFOVVnZ3NEUm52Q2Y4Q3Z1TFd3YzFlVDZjNmU0M2xrTzBNTkZuNXRPYy0tVHZsNzhWd2Jwenlib3FtdFdDX19USkRESnhjeFNCdE0yTzYzZEN2YU9sMU9NbW13YlVpcGJGWTY4VnpUMGo0VjlkZjB4YVVpZVhPYVdLOFY4VHExelRCTFE",
+            "ts": 1796132617.2778451
+        },
+        {
+            "id": "9280a1ba4092d0a6a1654f5c859eef5b97c9ac4ea2968c18d8c69d75713fbc53",
+            "symbol": "SKR",
+            "title": "solana mobile unveils seeker phone release date and skr token binance",
+            "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB2VkRhQWpnNlpDUEY0UFpONXR4bVlMb2Q3TGxndEpRblJnSi1PYlFPWUlJVTdrbWpIVTduTnVoeDZHZkhYZE9rVkNHZS1ZZ3l2TEd3aDZ3amRUQnpENVExOVJuc0NBeXc",
+            "ts": 1796132617.2778451
+        },
+        {
+            "id": "ad0737c93dee85cc32c214074337e7f3c46ea69c347d0598a009aaace405b44c",
+            "symbol": "SKR",
+            "title": "solana s seeker phone launches august 4 with skr token to power the web3 mobile ecosystem binance",
+            "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1lZXFoTVhjeDduc3lISmZoS0F5djRVd3hrcW1pdjhVWko0OENsLXpVT0VDckVUTVN0bVl1aEtSTVhhajc4UUlZcFJ5bjNndmphMWJGMXZWeVdsVEpwZHNPdWFjTQ",
+            "ts": 1796132617.2778451
         }
     ]
 }
