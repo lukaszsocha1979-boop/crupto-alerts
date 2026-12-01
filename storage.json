@@ -1200,6 +1200,10 @@
             {
                 "timestamp": 1796149622.0,
                 "price": 0.004089
+            },
+            {
+                "timestamp": 1796149934.0,
+                "price": 0.004201
             }
         ],
         "alert_levels": {
@@ -1235,11 +1239,11 @@
                 }
             },
             "1d": {
-                "up": null,
+                "up": 9,
                 "down": null,
                 "last_alert_at": {
                     "down_9": 1796127686.0,
-                    "up_9": 1796144340.0
+                    "up_9": 1796149934.0
                 }
             }
         }
@@ -2445,6 +2449,10 @@
             {
                 "timestamp": 1796149622.0,
                 "price": 0.04884
+            },
+            {
+                "timestamp": 1796149934.0,
+                "price": 0.04894
             }
         ],
         "alert_levels": {
@@ -3678,6 +3686,10 @@
             {
                 "timestamp": 1796149622.0,
                 "price": 0.00916
+            },
+            {
+                "timestamp": 1796149934.0,
+                "price": 0.00916
             }
         ],
         "alert_levels": {
@@ -4909,6 +4921,10 @@
             {
                 "timestamp": 1796149622.0,
                 "price": 0.2482
+            },
+            {
+                "timestamp": 1796149934.0,
+                "price": 0.2488
             }
         ],
         "alert_levels": {
@@ -6140,6 +6156,10 @@
             {
                 "timestamp": 1796149622.0,
                 "price": 0.0003048
+            },
+            {
+                "timestamp": 1796149934.0,
+                "price": 0.0003064
             }
         ],
         "alert_levels": {
@@ -7367,6 +7387,10 @@
             {
                 "timestamp": 1796149622.0,
                 "price": 0.009478
+            },
+            {
+                "timestamp": 1796149934.0,
+                "price": 0.009478
             }
         ],
         "alert_levels": {
@@ -7657,6 +7681,13 @@
             "title": "precio de terra classic usd wormhole hoy binance",
             "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9DYV9TMDE0WURVb2s4TzVoM010R2E5bWx1MGxOS2dHRXJBaTUwQ0J6ZjNTZnNYWGFyajlNdjNIUVN3Y3BlS0RybFZ3MzFWLW16WWpCelA4bExEc1hoU09V",
             "ts": 1796142787.5594063
+        },
+        {
+            "id": "f81fded1ff6f318b5934314524ddab8051b14d2cf92fa8eecbd3694b430463d2",
+            "symbol": "JUP",
+            "title": "jupiter tops solana ecosystem rankings with 1 56 billion in weekly trading volume kriptofoni",
+            "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBtYU1OMWp6bFhkTDdRU20wU3hlUGJYRE14NTFZbHM5bzZrZWNKR2xUZFBXbDRXazA5OVVZZ19USnRudVRDMHItQUlhVzFzME94YkpoeUpsc3pOTDNjeVhwR0VQMVpTbk1iUGRqOGVyemI3M3ZkYmxnNkVFMA",
+            "ts": 1796149936.7514665
         }
     ]
 }
