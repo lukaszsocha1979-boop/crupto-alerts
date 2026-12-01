@@ -1,4 +1,5 @@
 import unittest
+from datetime import datetime, timezone
 from unittest.mock import patch
 
 import news
@@ -39,6 +40,30 @@ class NewsDeduplicationTests(unittest.TestCase):
         self.assertFalse(news._is_relevant("JUP", "Oto dlaczego cena Jupiter rośnie - Binance"))
         self.assertFalse(news._is_relevant("MEW", "Kot w psim świecie Cena MEW dzisiaj - CryptoRank"))
         self.assertFalse(news._is_relevant("PYTH", "Pyth price chart and market cap"))
+
+    def test_old_news_is_rejected_by_publication_date(self):
+        item = {
+            "kind": "NEWS",
+            "published": "Wed, 26 Mar 2025 17:00:00 GMT",
+        }
+        now = datetime(2026, 12, 1, 13, 40, tzinfo=timezone.utc)
+        self.assertFalse(news._is_recent_news(item, now=now))
+
+    def test_recent_news_is_kept(self):
+        item = {
+            "kind": "NEWS",
+            "published": "Mon, 30 Nov 2026 13:40:00 GMT",
+        }
+        now = datetime(2026, 12, 1, 13, 40, tzinfo=timezone.utc)
+        self.assertTrue(news._is_recent_news(item, now=now))
+
+    def test_news_without_valid_date_is_rejected(self):
+        now = datetime(2026, 12, 1, 13, 40, tzinfo=timezone.utc)
+        self.assertFalse(news._is_recent_news({"kind": "NEWS", "published": ""}, now=now))
+        self.assertFalse(news._is_recent_news({"kind": "NEWS", "published": "unknown"}, now=now))
+
+    def test_unlocks_are_not_filtered_by_news_age(self):
+        self.assertTrue(news._is_recent_news({"kind": "UNLOCK", "published": ""}))
 
     def test_same_item_is_sent_only_once(self):
         item = {
