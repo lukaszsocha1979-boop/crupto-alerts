@@ -42,6 +42,9 @@ jobs:
         run: |
           python -c "import config, tokens, storage, dex_screener, market, alerts, news, telegram_sender, birdeye, main; print('IMPORTY OK')"
 
+      - name: Test deduplikacji newsów i unlocków
+        run: python -m unittest discover -s tests -v
+
       - name: Test pobierania cen
         run: |
           python - <<'PY'
