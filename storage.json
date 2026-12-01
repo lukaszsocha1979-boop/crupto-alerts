@@ -6,14 +6,6 @@
         "last_down_alert": null,
         "price_history": [
             {
-                "timestamp": 1796045666.0,
-                "price": 0.003935
-            },
-            {
-                "timestamp": 1796045973.0,
-                "price": 0.003935
-            },
-            {
                 "timestamp": 1796046285.0,
                 "price": 0.004003
             },
@@ -1096,6 +1088,10 @@
             {
                 "timestamp": 1796132614.0,
                 "price": 0.003571
+            },
+            {
+                "timestamp": 1796133220.0,
+                "price": 0.003571
             }
         ],
         "alert_levels": {
@@ -1136,14 +1132,6 @@
         "last_up_alert": null,
         "last_down_alert": 11,
         "price_history": [
-            {
-                "timestamp": 1796045666.0,
-                "price": 0.04451
-            },
-            {
-                "timestamp": 1796045973.0,
-                "price": 0.04443
-            },
             {
                 "timestamp": 1796046285.0,
                 "price": 0.04414
@@ -2227,6 +2215,10 @@
             {
                 "timestamp": 1796132614.0,
                 "price": 0.04788
+            },
+            {
+                "timestamp": 1796133220.0,
+                "price": 0.04778
             }
         ],
         "alert_levels": {
@@ -2265,14 +2257,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796045666.0,
-                "price": 0.008917
-            },
-            {
-                "timestamp": 1796045973.0,
-                "price": 0.008908
-            },
             {
                 "timestamp": 1796046285.0,
                 "price": 0.008908
@@ -3356,6 +3340,10 @@
             {
                 "timestamp": 1796132614.0,
                 "price": 0.009163
+            },
+            {
+                "timestamp": 1796133220.0,
+                "price": 0.009163
             }
         ],
         "alert_levels": {
@@ -3392,14 +3380,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796045666.0,
-                "price": 0.2396
-            },
-            {
-                "timestamp": 1796045973.0,
-                "price": 0.2389
-            },
             {
                 "timestamp": 1796046285.0,
                 "price": 0.2384
@@ -4483,6 +4463,10 @@
             {
                 "timestamp": 1796132614.0,
                 "price": 0.2449
+            },
+            {
+                "timestamp": 1796133220.0,
+                "price": 0.2446
             }
         ],
         "alert_levels": {
@@ -4519,14 +4503,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796045666.0,
-                "price": 0.0002997
-            },
-            {
-                "timestamp": 1796045973.0,
-                "price": 0.0003011
-            },
             {
                 "timestamp": 1796046285.0,
                 "price": 0.0002997
@@ -5610,6 +5586,10 @@
             {
                 "timestamp": 1796132614.0,
                 "price": 0.0003068
+            },
+            {
+                "timestamp": 1796133220.0,
+                "price": 0.0003053
             }
         ],
         "alert_levels": {
@@ -5642,14 +5622,6 @@
     },
     "SKR": {
         "price_history": [
-            {
-                "timestamp": 1796045666.0,
-                "price": 0.009229
-            },
-            {
-                "timestamp": 1796045973.0,
-                "price": 0.009216
-            },
             {
                 "timestamp": 1796046285.0,
                 "price": 0.009267
@@ -6733,6 +6705,10 @@
             {
                 "timestamp": 1796132614.0,
                 "price": 0.009623
+            },
+            {
+                "timestamp": 1796133220.0,
+                "price": 0.009619
             }
         ],
         "alert_levels": {
@@ -6939,6 +6915,41 @@
             "title": "solana s seeker phone launches august 4 with skr token to power the web3 mobile ecosystem binance",
             "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1lZXFoTVhjeDduc3lISmZoS0F5djRVd3hrcW1pdjhVWko0OENsLXpVT0VDckVUTVN0bVl1aEtSTVhhajc4UUlZcFJ5bjNndmphMWJGMXZWeVdsVEpwZHNPdWFjTQ",
             "ts": 1796132617.2778451
+        },
+        {
+            "id": "74f463c4ce111397b6e20214cb07a1fd9ae5c3f9e20d01fc5735818328e18125",
+            "symbol": "PYTH",
+            "title": "pyth network pyth drops 3 07 points amid market pullback coinmarketcap",
+            "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9iNVFKNGN6T29GVG5YR3ZMekwwVVZOMHg2U2M4bWozNnFFREl5WFctb29TbklabUpmaDFJVmhRZFd1RTN6QmR1TFlwVkxfWG5Sdjh6U2hVaWhnWTRvRlctd3E4bFBiTUh6cFBVOHRlV0c",
+            "ts": 1796133222.6040034
+        },
+        {
+            "id": "5e2b6dc8c7c89b80d2f4ca848f86fac408513d1df8c5f1be78708a79cdf644b4",
+            "symbol": "PYTH",
+            "title": "pyth network surges 5 6 on mainland china equities expansion coinmarketcap",
+            "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9jYXNzM1BrdmVQV0pteHhEM0tXbElqX0xVOW0tWktVaGFyOFMwVjdjWnJ1UXZiYzJDenpJUjE3VkVDWDRuM2FILTQ4NWZ3eE5rMWNROVV2N0ZqV1ZocGpsWGluQVExR0ZTaWotd0NTRVk",
+            "ts": 1796133222.6040034
+        },
+        {
+            "id": "0899826d5f06630e4b6918f0f0d847bc9d275e6dd011fc895af91ec1c3af55d7",
+            "symbol": "JUP",
+            "title": "jupiter s jup token drops 3 87 amid weak crypt pluang",
+            "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNZW8xaEtVWE9scTluakpTZ2ZrejZTVFNPRUlfOV9MQ0N3SEVLNEQ5UlIzNVJkYjZ3eU1qdG1PR1hlRGlvRERCYnA0YnpSZWhTWENPemxRVDlrMkhZRWRvX3VFb29uSHhEaDg0SkctVDIzZldaTmlPbTF6RXhPU1BfeGRGbTdseHluVkpyNzd0YUl0VzU3VWFFMQ",
+            "ts": 1796133222.6040034
+        },
+        {
+            "id": "b60f7fdd7257fb080ef22c2f61d587f51cf0e52fbfc49be6401c260bb2592825",
+            "symbol": "JUP",
+            "title": "jupiter jup drops 3 87 amid broad crypto mar pluang",
+            "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQTG5ueGtIS1hJQ3VtaFNISWx4dG1EUHhwZ01zLV9FSVBJY1FCa2NFSmR1LUZMdm9TZ2d6TTJXc08zNk9RSkp3NmRKRmdmX0VvMk96bXBXMXo4bXJqaFdwX1BtZmRxeVd1MjB4MnhlSGF1alZTS25IZGJVRjYyUk9LSlhSOVBjcFVVdlE",
+            "ts": 1796133222.6040034
+        },
+        {
+            "id": "512f94de3ea4e5bbacf4c7e6793552c09ba351d81d6980fa64f41d35dd6ef541",
+            "symbol": "PYTH",
+            "title": "pyth network pyth blockworks",
+            "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE00LXFIWjFKRlNrek41ME1RbWRzay1kaVg2M1h2YmJQRlZLSXNPNHYxQ1RodUlIZHo0WXR4cFV1OWJEU1FPbXJPbF9uckUxX0lmSW96YURMQmNCSkVEa201V2xhUDI1OVVCZE5FNA",
+            "ts": 1796133222.6040034
         }
     ]
 }
