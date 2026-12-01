@@ -6,10 +6,6 @@
         "last_down_alert": null,
         "price_history": [
             {
-                "timestamp": 1796042890.0,
-                "price": 0.004005
-            },
-            {
                 "timestamp": 1796043197.0,
                 "price": 0.004005
             },
@@ -1112,6 +1108,10 @@
             {
                 "timestamp": 1796129855.0,
                 "price": 0.00365
+            },
+            {
+                "timestamp": 1796130153.0,
+                "price": 0.00356
             }
         ],
         "alert_levels": {
@@ -1152,10 +1152,6 @@
         "last_up_alert": null,
         "last_down_alert": 11,
         "price_history": [
-            {
-                "timestamp": 1796042890.0,
-                "price": 0.04437
-            },
             {
                 "timestamp": 1796043197.0,
                 "price": 0.0446
@@ -2259,6 +2255,10 @@
             {
                 "timestamp": 1796129855.0,
                 "price": 0.04853
+            },
+            {
+                "timestamp": 1796130153.0,
+                "price": 0.04842
             }
         ],
         "alert_levels": {
@@ -2297,10 +2297,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796042890.0,
-                "price": 0.008954
-            },
             {
                 "timestamp": 1796043197.0,
                 "price": 0.008967
@@ -3404,6 +3400,10 @@
             {
                 "timestamp": 1796129855.0,
                 "price": 0.00922
+            },
+            {
+                "timestamp": 1796130153.0,
+                "price": 0.009203
             }
         ],
         "alert_levels": {
@@ -3440,10 +3440,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796042890.0,
-                "price": 0.2403
-            },
             {
                 "timestamp": 1796043197.0,
                 "price": 0.2403
@@ -4547,6 +4543,10 @@
             {
                 "timestamp": 1796129855.0,
                 "price": 0.2481
+            },
+            {
+                "timestamp": 1796130153.0,
+                "price": 0.2467
             }
         ],
         "alert_levels": {
@@ -4583,10 +4583,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796042890.0,
-                "price": 0.0002983
-            },
             {
                 "timestamp": 1796043197.0,
                 "price": 0.0002983
@@ -5690,6 +5686,10 @@
             {
                 "timestamp": 1796129855.0,
                 "price": 0.0003074
+            },
+            {
+                "timestamp": 1796130153.0,
+                "price": 0.0003075
             }
         ],
         "alert_levels": {
@@ -5722,10 +5722,6 @@
     },
     "SKR": {
         "price_history": [
-            {
-                "timestamp": 1796042890.0,
-                "price": 0.009277
-            },
             {
                 "timestamp": 1796043197.0,
                 "price": 0.009333
@@ -6829,6 +6825,10 @@
             {
                 "timestamp": 1796129855.0,
                 "price": 0.009697
+            },
+            {
+                "timestamp": 1796130153.0,
+                "price": 0.009672
             }
         ],
         "alert_levels": {
@@ -6859,5 +6859,42 @@
             }
         },
         "start_volume": 59305.03
-    }
+    },
+    "news_seen": [
+        {
+            "id": "8801ccfcbb0147708dd9623fe3fdea7a54358c82f7b6dd70e73e37acd2e1545a",
+            "symbol": "PYTH",
+            "title": "3 undervalued crypto assets in 2026 jup pyth aave kucoin",
+            "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPbDIxNzZXc1g0WElmTk5zTF8tWV95dmRjclNzUmlreFBzeFJ3MzdQZnF0dUc2SHNESlRMT3lac3IzSlh6Y3hRak9KSUtpVm50d0tYTl9YbmF4VkZjMjM2X0pYRXVCQ1h2Y0tuUzZ2eXlsZXRIaHFNY0VBbEhxSnpheW5hb3U1eVZPOGhR",
+            "ts": 1796130155.7244205
+        },
+        {
+            "id": "0a4a47cb6d4dd7c21dc098bf33dbf7da158632d0ffa04618b3fd2e816c686d5b",
+            "symbol": "W",
+            "title": "wormhole raises 225 million at a 2 5 billion valuation finalizing split from jump crypto amid firm s recent pullback fortune",
+            "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOMW9LZnZfcGllUHNadkR0LTdqR0VXLW54SElWeTFwWl9hOE9TRFVkZmVDVjBQVmNwWVU4UlhsR1J1eHJCYkI1X3NVMVJFV181amhZS19nR1pfWEhzRnVhVmZSc3lMYUxjdVRFbzhLVHItWE5NQWJBY3NSLW9KU1pKVDJNNm9MYnl2M3RURWIyMFRRR2RvUHBiTnM5M1JBS09NY3Y0UlF6X0xVZw",
+            "ts": 1796130155.7244205
+        },
+        {
+            "id": "2d6789743d6b17fbe1fe74e837bc098faaba3be2996fa33dc997879ba065bd3a",
+            "symbol": "W",
+            "title": "web3 startup wormhole locks up 225m at a 2 5b valuation crunchbase news",
+            "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOai15RzB3eFlBaDNSeEtnUHRzd3U3S0hCS3JqTXJhNXhlVFZ0SUtJTTZncjl1TGpIdm9Jck02LUUyMVNLYmZzUTNId1FaMmFBdWxTeF9XQjd3c2JkZ1p0NWgzdjAxRVFrVDcyN3paRTBQM0hYbjg1V2FYdFVidGl3MDlVMlgwUQ",
+            "ts": 1796130155.7244205
+        },
+        {
+            "id": "f1ee3172c057093bc8d943a0bc008abaef50c79e3ae4813a9b38f67aac9e248a",
+            "symbol": "PYTH",
+            "title": "pyth network pyth declines 4 07 amid broader market pullback coinmarketcap",
+            "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1VU1hYcTZUck1vdUJLWTdSbTBLYzBVTDhVLW1kb0Y0MkY4SzBLVG5nZW8yVlVrWV9WZG4zbXp0eFlYeWcwVzVRSnBra2ZoOXB0d0J5RVdud3BMTUVnU2ZKSjlfb2pvRFZiNlVVQWtpQk4",
+            "ts": 1796130155.7244205
+        },
+        {
+            "id": "6ce1eb9e177fdfa6f9c72d718acbe2c34fe7d4220b5c3e8983dd31c2b1e6fd33",
+            "symbol": "W",
+            "title": "convert 100 w wormhole to brl brl bybit",
+            "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1DTXVfSHg2MmdiYmZnSjQwYXhDd1N6Tl83U3RQU0VvYTMxTXBXTzFETmZqTWpWNEdCVVhITS1RUnJYaGt4OVlIT3kyYnNzX3lvR0NXN2dwMVlSZw",
+            "ts": 1796130155.7244205
+        }
+    ]
 }
