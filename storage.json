@@ -6,14 +6,6 @@
         "last_down_alert": null,
         "price_history": [
             {
-                "timestamp": 1796043197.0,
-                "price": 0.004005
-            },
-            {
-                "timestamp": 1796043514.0,
-                "price": 0.003935
-            },
-            {
                 "timestamp": 1796043815.0,
                 "price": 0.003935
             },
@@ -1112,6 +1104,10 @@
             {
                 "timestamp": 1796130153.0,
                 "price": 0.00356
+            },
+            {
+                "timestamp": 1796130772.0,
+                "price": 0.003581
             }
         ],
         "alert_levels": {
@@ -1152,14 +1148,6 @@
         "last_up_alert": null,
         "last_down_alert": 11,
         "price_history": [
-            {
-                "timestamp": 1796043197.0,
-                "price": 0.0446
-            },
-            {
-                "timestamp": 1796043514.0,
-                "price": 0.04466
-            },
             {
                 "timestamp": 1796043815.0,
                 "price": 0.04466
@@ -2259,6 +2247,10 @@
             {
                 "timestamp": 1796130153.0,
                 "price": 0.04842
+            },
+            {
+                "timestamp": 1796130772.0,
+                "price": 0.04847
             }
         ],
         "alert_levels": {
@@ -2297,14 +2289,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796043197.0,
-                "price": 0.008967
-            },
-            {
-                "timestamp": 1796043514.0,
-                "price": 0.00898
-            },
             {
                 "timestamp": 1796043815.0,
                 "price": 0.00898
@@ -3404,6 +3388,10 @@
             {
                 "timestamp": 1796130153.0,
                 "price": 0.009203
+            },
+            {
+                "timestamp": 1796130772.0,
+                "price": 0.009203
             }
         ],
         "alert_levels": {
@@ -3440,14 +3428,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796043197.0,
-                "price": 0.2403
-            },
-            {
-                "timestamp": 1796043514.0,
-                "price": 0.241
-            },
             {
                 "timestamp": 1796043815.0,
                 "price": 0.2401
@@ -4547,6 +4527,10 @@
             {
                 "timestamp": 1796130153.0,
                 "price": 0.2467
+            },
+            {
+                "timestamp": 1796130772.0,
+                "price": 0.2464
             }
         ],
         "alert_levels": {
@@ -4583,14 +4567,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796043197.0,
-                "price": 0.0002983
-            },
-            {
-                "timestamp": 1796043514.0,
-                "price": 0.0002983
-            },
             {
                 "timestamp": 1796043815.0,
                 "price": 0.0002983
@@ -5690,6 +5666,10 @@
             {
                 "timestamp": 1796130153.0,
                 "price": 0.0003075
+            },
+            {
+                "timestamp": 1796130772.0,
+                "price": 0.0003069
             }
         ],
         "alert_levels": {
@@ -5722,14 +5702,6 @@
     },
     "SKR": {
         "price_history": [
-            {
-                "timestamp": 1796043197.0,
-                "price": 0.009333
-            },
-            {
-                "timestamp": 1796043514.0,
-                "price": 0.009301
-            },
             {
                 "timestamp": 1796043815.0,
                 "price": 0.0093
@@ -6829,6 +6801,10 @@
             {
                 "timestamp": 1796130153.0,
                 "price": 0.009672
+            },
+            {
+                "timestamp": 1796130772.0,
+                "price": 0.009682
             }
         ],
         "alert_levels": {
@@ -6895,6 +6871,41 @@
             "title": "convert 100 w wormhole to brl brl bybit",
             "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1DTXVfSHg2MmdiYmZnSjQwYXhDd1N6Tl83U3RQU0VvYTMxTXBXTzFETmZqTWpWNEdCVVhITS1RUnJYaGt4OVlIT3kyYnNzX3lvR0NXN2dwMVlSZw",
             "ts": 1796130155.7244205
+        },
+        {
+            "id": "d22f59039397991cd73886b8bf079ed5260b4bd5af1f21aad8ff6fdecba5d1b0",
+            "symbol": "JUP",
+            "title": "jupiter price jup usd today live price market cap chart binance",
+            "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9GY0wzc3V4UEQwa3EtVDE3VFVzYnljaFV4cTRVZmtkMVNEMHFnRUFzWUx5c2g3cVlyNWVscDluYk91b1UtT3NXMGlfM3lKVV8tblRMUUZn",
+            "ts": 1796130776.4756572
+        },
+        {
+            "id": "45d1b43419761f99af156e1a609ec0ec03742e58d341f5d601892309e8f1827a",
+            "symbol": "JUP",
+            "title": "what is jupiter jup coin benefits project token details binance",
+            "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5xTzRXaGdwZWdwR1l3TTJPbXU4bDRDY0NfdWtpOE1fTVBZVFBPOHRhbjE4ZDlISlNqUndTSlNseURiaDJqWFZ0YWtsWHVMOWxTTkZlSnlxelNnRGM5SGh5NlN3",
+            "ts": 1796130776.4756572
+        },
+        {
+            "id": "6e0c512380a1bfbfaebe6c30afc4f5ee31177ef5d36ce0d8758780856f0dd386",
+            "symbol": "W",
+            "title": "5 reasons to buy wormhole in 2025 investinghaven",
+            "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxObmtUWjFDOGtoLWotakhSQ25uLVZoeGVPTDkxM1lCYm1QMm9mU0U2RjNGVmVZOGFZQUEyYzRRbWt0cnJVUlhBVFlwLUszbGd2dTdac2JyMzV2bzJORE5QeEFDSzBvZ2ptVHNWanFhNGhGcVdsY2VxdFdNZXE4TUNtRTBrazFLd3hvcDVsNVBB",
+            "ts": 1796130776.4756572
+        },
+        {
+            "id": "c495429cb46b84343f2756ff877308b27700f0f01d9073a3d4bdfb9cb4861c03",
+            "symbol": "W",
+            "title": "brazil s largest crypto exchange mercado bitcoin taps wormhole to bring tokenized products cross chain the block",
+            "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOQ0tfV3NQSU1VbUdZMkhvV2xpNUt0bWl3ZzMweExzcGJvUEhRM1dmOGVZRWM2YmVCbG13NldKTE9mNFdkNXplVVJfRXhURHE4NjRfMk41N2lLdTdXM0x3Nmh3aGg0RmtxVmZuTFBVU0dmX0tZU25IenExOXRSRjhTajMxbmtuY1Q2NGZFMHNpbUpkdFp1SHFoZmd2WWpzV1R0UmFIZEN2eVRFb2gwdy1feVhtcEFkY3Fla3JYT0tfd0tfQQ",
+            "ts": 1796130776.4756572
+        },
+        {
+            "id": "d0768c4355cc193eedaeeef76e0de9e004f4987a14fab3adfcbf74d5510335d3",
+            "symbol": "MEW",
+            "title": "solana ecosystem meme mew collaborates with locus animation studio to launch 3d animation series bitget",
+            "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9HdDR3V0xydUhGZ0NVN2NkLXlYa1FDV2NwalRMQWZNVm5xb181UC1HTy1vYmlhS2F5ZnlNV19yNGtYYXhaNzQ1b1UyRk1mV1dfM2k4RzVvZkNMS0dvM3c",
+            "ts": 1796130776.4756572
         }
     ]
 }
