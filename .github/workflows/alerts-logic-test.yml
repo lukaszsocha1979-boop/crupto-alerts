@@ -40,6 +40,8 @@ jobs:
           storage_box = {}
 
           alerts.time.time = lambda: now
+          # Testujemy progi niezależnie; cooldown ma osobne testy jednostkowe.
+          alerts.TOKEN_PRICE_ALERT_COOLDOWN_SECONDS = 0
           alerts.load_storage = lambda: storage_box.copy()
           alerts.save_storage = lambda data: storage_box.update(data)
 
@@ -91,8 +93,9 @@ jobs:
           expect_alert(120, 18, "up")
           expect_alert(124, 24, "up")
           expect_alert(130, 30, "up")
-          expect_alert(136, 36, "up")
+          expect_no_alert(136)  # po 30% kolejny próg to 42%
           expect_alert(142, 42, "up")
+          expect_alert(154, 54, "up")
 
           # SPADKI
           prepare("down")
@@ -105,8 +108,9 @@ jobs:
           expect_alert(80, 18, "down")
           expect_alert(76, 24, "down")
           expect_alert(70, 30, "down")
-          expect_alert(64, 36, "down")
+          expect_no_alert(64)  # po 30% kolejny próg to 42%
           expect_alert(58, 42, "down")
+          expect_alert(46, 54, "down")
 
           # Histereza i czasowe ograniczenie powtórek.
           assert alerts._update_alert_level(9, 8, None, now) == (9, None)
