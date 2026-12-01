@@ -38,6 +38,9 @@ TIME_TOLERANCE_SECONDS = 7 * 60
 # Ten sam próg dla tokena/interwału/kierunku może wrócić po godzinie.
 SAME_LEVEL_COOLDOWN_SECONDS = 60 * 60
 
+# Ogranicz serię alertów: jeden zbiorczy alert cenowy na token co 15 minut.
+TOKEN_PRICE_ALERT_COOLDOWN_SECONDS = 15 * 60
+
 # Próg uzbraja się ponownie dopiero po cofnięciu o 2 punkty procentowe.
 ALERT_REARM_HYSTERESIS_PERCENT = 2
 
@@ -72,9 +75,14 @@ def _valid_level(level):
     if level in PRICE_ALERT_LEVELS:
         return True
 
+    # Akceptuj też stare poziomy zapisane przed zmianą kroku z 6 na 12,
+    # aby wdrożenie nowej skali nie wywołało ponownie tych samych alertów.
     return (
         level >= 30
-        and (level - 30) % NEXT_PRICE_ALERT_STEP == 0
+        and (
+            (level - 30) % NEXT_PRICE_ALERT_STEP == 0
+            or (level - 30) % 6 == 0
+        )
     )
 
 
@@ -253,6 +261,8 @@ def check_alerts(market, persist=True):
         if not isinstance(alert_levels, dict):
             alert_levels = {}
 
+        token_price_messages = []
+
         for interval_name, interval_seconds in INTERVALS.items():
 
             target_time = current_time - interval_seconds
@@ -300,7 +310,7 @@ def check_alerts(market, persist=True):
 
                 if alert_level is not None:
 
-                    messages.append(
+                    token_price_messages.append(
                         f"{GREEN} {symbol} "
                         f"+{change:.2f}% / {interval_name} "
                         f"(próg {alert_level}%)"
@@ -331,7 +341,7 @@ def check_alerts(market, persist=True):
 
                 if alert_level is not None:
 
-                    messages.append(
+                    token_price_messages.append(
                         f"{RED} {symbol} "
                         f"{change:.2f}% / {interval_name} "
                         f"(próg -{alert_level}%)"
@@ -346,6 +356,24 @@ def check_alerts(market, persist=True):
             alert_levels[interval_name] = interval_state
 
         token["alert_levels"] = alert_levels
+
+        # Zbierz wszystkie interwały dla tokena w jeden alert i ogranicz
+        # częstotliwość do jednego powiadomienia cenowego na 15 minut.
+        last_token_price_alert = token.get("last_price_alert_at")
+        try:
+            last_token_price_alert = (
+                float(last_token_price_alert)
+                if last_token_price_alert is not None else None
+            )
+        except (TypeError, ValueError):
+            last_token_price_alert = None
+
+        if token_price_messages and (
+            last_token_price_alert is None
+            or current_time - last_token_price_alert >= TOKEN_PRICE_ALERT_COOLDOWN_SECONDS
+        ):
+            messages.extend(token_price_messages)
+            token["last_price_alert_at"] = current_time
 
         # Alerty wolumenowe.
         start_volume = token.get("start_volume")
