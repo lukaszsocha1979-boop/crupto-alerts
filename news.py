@@ -32,8 +32,25 @@ NEGATIVE = ("exploit", "hack", "attack", "lawsuit", "delist", "outage",
             "breach", "investigation", "delay", "vulnerability")
 
 
+class _TextExtractor(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+
 def _clean(value):
-    return re.sub(r"\s+", " ", html.unescape(value or "")).strip()
+    """Remove HTML markup from RSS text and return readable plain text."""
+    parser = _TextExtractor()
+    try:
+        parser.feed(value or "")
+        parser.close()
+        text = " ".join(parser.parts)
+    except Exception:
+        text = re.sub(r"<[^>]*>", " ", value or "")
+    return re.sub(r"\\s+", " ", html.unescape(text)).strip()
 
 
 def _normalise(value):
@@ -183,7 +200,13 @@ def get_news(storage=None):
         )
         if item["description"]:
             message += "\n" + html.escape(item["description"][:500])
-        message += "\nŹródło: " + html.escape(item["link"])
+        source_url = item["link"]
+        if source_url.startswith(("https://", "http://")):
+            message += '\\nŹródło: <a href="{}">Otwórz artykuł</a>'.format(
+                html.escape(source_url, quote=True)
+            )
+        else:
+            message += "\\nŹródło: " + html.escape(source_url)
         messages.append(message)
         seen.append({
             "id": item["id"], "symbol": item["symbol"],
