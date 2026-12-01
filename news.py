@@ -6,6 +6,8 @@ import html
 import os
 import re
 import time
+from datetime import datetime, timezone, timedelta
+from email.utils import parsedate_to_datetime
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from difflib import SequenceMatcher
@@ -26,6 +28,8 @@ CRYPTORANK_URL = "https://api.cryptorank.io/v3/currencies/upcoming-token-unlocks
 MAX_SEEN = 1200
 SEEN_TTL = 60 * 24 * 60 * 60
 MAX_PER_RUN = 5
+NEWS_MAX_AGE_DAYS = 7
+NEWS_MAX_FUTURE_HOURS = 24
 POSITIVE = ("partnership", "integration", "launch", "mainnet", "listing",
             "adoption", "upgrade", "funding", "expansion", "milestone")
 NEGATIVE = ("exploit", "hack", "attack", "lawsuit", "delist", "outage",
@@ -199,6 +203,35 @@ def _fetch_unlocks():
     return events
 
 
+def _is_recent_news(item, now=None):
+    """Only accept RSS news with a verifiable publication date from the last 7 days."""
+    if item.get("kind") == "UNLOCK":
+        return True
+    published = (item.get("published") or "").strip()
+    if not published:
+        return False
+    try:
+        published_at = parsedate_to_datetime(published)
+        if published_at is None:
+            return False
+        if published_at.tzinfo is None:
+            published_at = published_at.replace(tzinfo=timezone.utc)
+        else:
+            published_at = published_at.astimezone(timezone.utc)
+    except (TypeError, ValueError, OverflowError):
+        return False
+
+    current = now or datetime.now(timezone.utc)
+    if current.tzinfo is None:
+        current = current.replace(tzinfo=timezone.utc)
+    else:
+        current = current.astimezone(timezone.utc)
+    age = current - published_at
+    return timedelta(0) <= age <= timedelta(days=NEWS_MAX_AGE_DAYS) or (
+        timedelta(seconds=-NEWS_MAX_FUTURE_HOURS * 3600) <= age < timedelta(0)
+    )
+
+
 def _duplicate(item, seen):
     url = _canonical(item["link"])
     title = _normalise(item["title"])
@@ -234,6 +267,8 @@ def get_news(storage=None):
     fresh = []
     batch_seen = list(seen)
     for item in candidates:
+        if not _is_recent_news(item):
+            continue
         item["id"] = _identifier(item)
         if not _duplicate(item, batch_seen):
             fresh.append(item)
