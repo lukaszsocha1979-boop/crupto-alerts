@@ -3,6 +3,28 @@ from datetime import datetime, timezone
 from unittest.mock import patch
 
 import news
+from merge_storage import merge_storage
+
+
+class StorageMergeTests(unittest.TestCase):
+    def test_news_seen_from_both_runs_is_preserved(self):
+        remote = {"news_seen": [{"id": "old", "symbol": "W", "title": "old", "url": "u1", "ts": 10}]}
+        local = {"news_seen": [{"id": "new", "symbol": "W", "title": "new", "url": "u2", "ts": 20}]}
+        merged = merge_storage(remote, local)
+        self.assertEqual({x["id"] for x in merged["news_seen"]}, {"old", "new"})
+
+    def test_duplicate_seen_ids_are_merged_once(self):
+        remote = {"news_seen": [{"id": "same", "symbol": "W", "title": "old", "url": "u", "ts": 10}]}
+        local = {"news_seen": [{"id": "same", "symbol": "W", "title": "new", "url": "u", "ts": 20}]}
+        merged = merge_storage(remote, local)
+        self.assertEqual(len(merged["news_seen"]), 1)
+        self.assertEqual(merged["news_seen"][0]["title"], "new")
+
+    def test_price_history_from_both_runs_is_preserved(self):
+        remote = {"W": {"price_history": [{"timestamp": 1, "price": 0.1}]}}
+        local = {"W": {"price_history": [{"timestamp": 2, "price": 0.2}]}}
+        merged = merge_storage(remote, local)
+        self.assertEqual(len(merged["W"]["price_history"]), 2)
 
 
 class NewsDeduplicationTests(unittest.TestCase):
