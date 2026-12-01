@@ -1080,6 +1080,10 @@
             {
                 "timestamp": 1796140317.0,
                 "price": 0.00364
+            },
+            {
+                "timestamp": 1796140625.0,
+                "price": 0.00364
             }
         ],
         "alert_levels": {
@@ -1107,7 +1111,7 @@
             },
             "1d": {
                 "up": null,
-                "down": null,
+                "down": 9.0,
                 "last_alert_at": {
                     "down_9": 1796127686.0
                 }
@@ -2195,6 +2199,10 @@
             {
                 "timestamp": 1796140317.0,
                 "price": 0.04812
+            },
+            {
+                "timestamp": 1796140625.0,
+                "price": 0.04817
             }
         ],
         "alert_levels": {
@@ -3308,6 +3316,10 @@
             {
                 "timestamp": 1796140317.0,
                 "price": 0.009229
+            },
+            {
+                "timestamp": 1796140625.0,
+                "price": 0.009264
             }
         ],
         "alert_levels": {
@@ -4419,6 +4431,10 @@
             {
                 "timestamp": 1796140317.0,
                 "price": 0.2465
+            },
+            {
+                "timestamp": 1796140625.0,
+                "price": 0.2471
             }
         ],
         "alert_levels": {
@@ -5530,6 +5546,10 @@
             {
                 "timestamp": 1796140317.0,
                 "price": 0.0003062
+            },
+            {
+                "timestamp": 1796140625.0,
+                "price": 0.0003059
             }
         ],
         "alert_levels": {
@@ -6637,6 +6657,10 @@
             {
                 "timestamp": 1796140317.0,
                 "price": 0.009566
+            },
+            {
+                "timestamp": 1796140625.0,
+                "price": 0.009596
             }
         ],
         "alert_levels": {
@@ -6912,14 +6936,14 @@
             "symbol": "JUP",
             "title": "sol traders route 10 9b through jupiter in 30 days as dflow s challenge fades cryptodaily",
             "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQWUM0NkpmWjhkaXNYLUVsX2gzR0ZuSlM4ZWstSnlQLVZidXBXMGRvQk5uQWVZaXZYaDBXOHJLbXZRbzJTM1R5MU5HTklSR1EyN0RfNlhWeFl6LWhEcm91cDR2c2RubDdlNDJjSjNsR0UzUHJ5WUFaS1VJUmhmZDN5NHJoLTVMZjJhOFEyZGd3Z21kUXpaY2t5cFVYOC03N2gweTM4T2RFQTlqOUYtczJF",
-            "ts": 1796140319.1945446
+            "ts": 1796140628.3697228
         },
         {
             "id": "900ef671fac6bedfeea1132d9744f3e2dacee9b93f0e71db280b187dee8f9246",
             "symbol": "JUP",
             "title": "jupiter perp dex momentum builds on solana blockchain news",
             "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFAxRERXM2tNRDBMWWEwbXNCR2VEdDRJanJYMlgtRWJpOUt3NnR4S2dvRXJsYXNDekMzcjBHUWZsMmdYVGlIMDNnbm1aazJZZDI4TjhtSW1pcl9yNFlEV1pBMnJKbFBUMVQxSUR5RUM1Vzh3Uk1LcjFQa0FJY2tyQQ",
-            "ts": 1796140319.1945446
+            "ts": 1796140628.3697228
         }
     ]
 }
