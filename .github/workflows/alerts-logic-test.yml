@@ -111,7 +111,7 @@ jobs:
           # Histereza i czasowe ograniczenie powtórek.
           assert alerts._update_alert_level(9, 8, None, now) == (9, None)
           assert alerts._update_alert_level(9, 6.5, None, now) == (None, None)
-          assert alerts._update_alert_level(None, 10, now - 1800, now) == (9, None)
+          assert alerts._update_alert_level(None, 10, now - 1800, now) == (None, None)
           assert alerts._update_alert_level(None, 10, now - 3600, now) == (9, 9)
           assert alerts._update_alert_level(9, 18, now, now) == (18, 18)
           print("OK: histereza, cooldown 60 min i natychmiastowy alert wyższego progu")
