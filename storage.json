@@ -1072,6 +1072,10 @@
             {
                 "timestamp": 1796136296.0,
                 "price": 0.003574
+            },
+            {
+                "timestamp": 1796140013.0,
+                "price": 0.00364
             }
         ],
         "alert_levels": {
@@ -1089,7 +1093,7 @@
                 "up": null,
                 "down": null,
                 "last_alert_at": {
-                    "up_9": 1796115050
+                    "up_9": 1796115050.0
                 }
             },
             "4h": {
@@ -1101,7 +1105,7 @@
                 "up": null,
                 "down": 9.0,
                 "last_alert_at": {
-                    "down_9": 1796127686
+                    "down_9": 1796127686.0
                 }
             }
         }
@@ -2179,6 +2183,10 @@
             {
                 "timestamp": 1796136296.0,
                 "price": 0.0476
+            },
+            {
+                "timestamp": 1796140013.0,
+                "price": 0.04795
             }
         ],
         "alert_levels": {
@@ -2206,7 +2214,7 @@
                 "up": 9.0,
                 "down": null,
                 "last_alert_at": {
-                    "up_9": 1796125837
+                    "up_9": 1796125837.0
                 }
             }
         }
@@ -3284,6 +3292,10 @@
             {
                 "timestamp": 1796136296.0,
                 "price": 0.00914
+            },
+            {
+                "timestamp": 1796140013.0,
+                "price": 0.009211
             }
         ],
         "alert_levels": {
@@ -4387,6 +4399,10 @@
             {
                 "timestamp": 1796136296.0,
                 "price": 0.2408
+            },
+            {
+                "timestamp": 1796140013.0,
+                "price": 0.2451
             }
         ],
         "alert_levels": {
@@ -5490,6 +5506,10 @@
             {
                 "timestamp": 1796136296.0,
                 "price": 0.0003044
+            },
+            {
+                "timestamp": 1796140013.0,
+                "price": 0.0003052
             }
         ],
         "alert_levels": {
@@ -6589,6 +6609,10 @@
             {
                 "timestamp": 1796136296.0,
                 "price": 0.009549
+            },
+            {
+                "timestamp": 1796140013.0,
+                "price": 0.009566
             }
         ],
         "alert_levels": {
@@ -6851,6 +6875,13 @@
             "title": "wormhole launches in house bug bounty platform offers up to 500 000 usdc bloomingbit",
             "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1Lcl9ZUVBhaUx6a0ZTTHpaOFlTcmVESFBOaWVmQy1ybkJ1MmEtUXdqSVVqeXNCWGZSLTFZS0JKRXhrdnF2UTBGNkdDWWlpLUF2SlFuRg",
             "ts": 1796135680.9704897
+        },
+        {
+            "id": "3a472d74c269b6f6bbba1ec84e56ef8bbc9e8698955d7949b09ca17168cb41ee",
+            "symbol": "W",
+            "title": "wormhole launches its own bug bounty platform and reports now cost w tokens crypto briefing",
+            "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQOElTWUd5R20zUzd2TWVOQW5QSzBvNDNnUDBlUDNXS29Ca0R5Q25vZzE5Rm9XdUVneWxIbzhjcGdFZTlaRWVmU3hWNzRrd0xjTDRkdWk0THVZMV9iYTQ2Q3hRZ1o3VDN6Q3RSQkdIN3llR1NiOXNwZXFyQU5pdmt1aA",
+            "ts": 1796140015.4455585
         }
     ]
 }
