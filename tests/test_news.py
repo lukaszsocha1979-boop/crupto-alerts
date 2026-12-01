@@ -27,7 +27,7 @@ class NewsDeduplicationTests(unittest.TestCase):
         self.assertTrue(news._is_relevant("W", "Wormhole announces a new integration"))
 
     def test_relevant_jup_and_mew_headlines_are_kept(self):
-        self.assertTrue(news._is_relevant("JUP", "Jupiter price rises - Binance"))
+        self.assertTrue(news._is_relevant("JUP", "Jupiter announces a new Solana integration"))
         self.assertTrue(news._is_relevant("MEW", "Cat in a dogs world token update"))
 
     def test_generic_price_and_converter_pages_are_filtered(self):
