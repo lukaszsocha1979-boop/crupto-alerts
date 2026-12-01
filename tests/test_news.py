@@ -5,6 +5,15 @@ import news
 
 
 class NewsDeduplicationTests(unittest.TestCase):
+    def test_translation_to_polish(self):
+        class FakeResponse:
+            def raise_for_status(self):
+                pass
+            def json(self):
+                return [[["Partnerstwo ogłoszone", "Partnership announced"]]]
+        with patch.object(news.requests, "get", return_value=FakeResponse()):
+            self.assertEqual(news._translate_to_polish("Partnership announced"), "Partnerstwo ogłoszone")
+
     def test_rss_html_description_is_cleaned(self):
         raw = '<a href="https://example.com">Read article</a><font color="#6f6f6f">KuCoin</font>'
         self.assertEqual(news._clean(raw), "Read article KuCoin")
