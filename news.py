@@ -1,17 +1,186 @@
-"""
-Crypto Alerts
-News v1.0
+"""Project news and optional token-unlock alerts with persistent deduplication."""
+from __future__ import annotations
 
-Moduł przygotowany pod obsługę najważniejszych wiadomości.
-W wersji 1.0 nie pobiera jeszcze newsów.
-"""
+import hashlib
+import html
+import os
+import re
+import time
+import xml.etree.ElementTree as ET
+from difflib import SequenceMatcher
+from urllib.parse import quote_plus, urlsplit, urlunsplit
+
+import requests
+
+PROJECT_QUERIES = {
+    "ZEUS": '"Zeus Network" crypto OR Solana',
+    "PYTH": '"Pyth Network" crypto OR oracle',
+    "W": 'Wormhole crypto OR "W token"',
+    "JUP": 'Jupiter crypto Solana OR JUP token',
+    "SKR": 'Seeker SKR token Solana crypto',
+    "MEW": '"cat in a dogs world" MEW Solana',
+}
+RSS_URL = "https://news.google.com/rss/search?q={}&hl=en-US&gl=US&ceid=US:en"
+CRYPTORANK_URL = "https://api.cryptorank.io/v3/currencies/upcoming-token-unlocks"
+MAX_SEEN = 1200
+SEEN_TTL = 60 * 24 * 60 * 60
+MAX_PER_RUN = 5
+POSITIVE = ("partnership", "integration", "launch", "mainnet", "listing",
+            "adoption", "upgrade", "funding", "expansion", "milestone")
+NEGATIVE = ("exploit", "hack", "attack", "lawsuit", "delist", "outage",
+            "breach", "investigation", "delay", "vulnerability")
 
 
-def get_news():
-    """
-    Zwraca listę najważniejszych wiadomości.
+def _clean(value):
+    return re.sub(r"\s+", " ", html.unescape(value or "")).strip()
 
-    Obecnie brak obsługi źródła wiadomości,
-    dlatego zwracana jest pusta lista.
-    """
-    return []
+
+def _normalise(value):
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9]+", " ", _clean(value).lower())).strip()
+
+
+def _canonical(url):
+    try:
+        p = urlsplit(url)
+        return urlunsplit((p.scheme.lower(), p.netloc.lower(), p.path.rstrip("/"), "", ""))
+    except Exception:
+        return (url or "").strip()
+
+
+def _identifier(item):
+    raw = "{}|{}|{}".format(item["symbol"], _normalise(item["title"]), _canonical(item["link"]))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def _impact(title, description):
+    text = (title + " " + description).lower()
+    pos = any(word in text for word in POSITIVE)
+    neg = any(word in text for word in NEGATIVE)
+    if pos and not neg:
+        return "MOŻLIWY POZYTYWNY WPŁYW"
+    if neg and not pos:
+        return "MOŻLIWY NEGATYWNY WPŁYW"
+    return "DO WERYFIKACJI"
+
+
+def _fetch_rss(symbol, query):
+    response = requests.get(
+        RSS_URL.format(quote_plus(query)),
+        headers={"User-Agent": "CryptoAlerts/1.0"},
+        timeout=15,
+    )
+    response.raise_for_status()
+    root = ET.fromstring(response.content)
+    results = []
+    for node in root.findall(".//item"):
+        title = _clean(node.findtext("title", ""))
+        link = _clean(node.findtext("link", ""))
+        if title and link:
+            results.append({
+                "symbol": symbol, "title": title, "link": link,
+                "published": _clean(node.findtext("pubDate", "")),
+                "description": _clean(node.findtext("description", "")),
+                "kind": "NEWS",
+            })
+    return results
+
+
+def _fetch_unlocks():
+    api_key = os.getenv("CRYPTORANK_API_KEY")
+    if not api_key:
+        return []
+    response = requests.get(
+        CRYPTORANK_URL,
+        headers={"X-Api-Key": api_key},
+        params={"limit": 300, "sortBy": "unlockValue", "sortOrder": "desc"},
+        timeout=15,
+    )
+    response.raise_for_status()
+    payload = response.json()
+    if not isinstance(payload, dict) or not isinstance(payload.get("data"), list):
+        raise ValueError("Nieprawidłowa odpowiedź CryptoRank")
+    wanted = set(PROJECT_QUERIES)
+    events = []
+    for row in payload["data"]:
+        symbol = str(row.get("symbol", "")).upper()
+        if symbol not in wanted or row.get("time") is None:
+            continue
+        try:
+            date = time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(float(row["time"]) / 1000))
+        except (TypeError, ValueError, OverflowError):
+            continue
+        details = ["Tokeny: {}".format(row.get("unlockTokens", "brak danych")),
+                   "Wartość USD: {}".format(row.get("unlockValue", "brak danych"))]
+        if row.get("percentOfSupply") is not None:
+            details.append("Udział podaży: {}%".format(row["percentOfSupply"]))
+        if row.get("percentOfMcap") is not None:
+            details.append("Udział kapitalizacji: {}%".format(row["percentOfMcap"]))
+        events.append({
+            "symbol": symbol, "title": "Unlock {} — {}".format(symbol, date),
+            "link": "https://cryptorank.io/price/{}/vesting".format(symbol.lower()),
+            "published": date, "description": " | ".join(details), "kind": "UNLOCK",
+        })
+    return events
+
+
+def _duplicate(item, seen):
+    url = _canonical(item["link"])
+    title = _normalise(item["title"])
+    for old in seen:
+        if old.get("id") == item["id"] or (url and old.get("url") == url):
+            return True
+        if old.get("symbol") == item["symbol"]:
+            if title and SequenceMatcher(None, title, old.get("title", "")).ratio() >= 0.90:
+                return True
+    return False
+
+
+def get_news(storage=None):
+    """Return unseen headlines and store their IDs in the shared storage dict."""
+    if storage is None:
+        storage = {}
+    seen = storage.get("news_seen", [])
+    if not isinstance(seen, list):
+        seen = []
+    cutoff = time.time() - SEEN_TTL
+    seen = [x for x in seen if isinstance(x, dict) and float(x.get("ts", 0) or 0) >= cutoff]
+    candidates = []
+    for symbol, query in PROJECT_QUERIES.items():
+        try:
+            candidates.extend(_fetch_rss(symbol, query))
+        except (requests.RequestException, ET.ParseError, ValueError) as exc:
+            print("[NEWS] {} RSS error: {}".format(symbol, type(exc).__name__))
+    try:
+        candidates.extend(_fetch_unlocks())
+    except (requests.RequestException, ValueError, KeyError) as exc:
+        print("[UNLOCK] CryptoRank error: {}".format(type(exc).__name__))
+
+    fresh = []
+    for item in candidates:
+        item["id"] = _identifier(item)
+        if not _duplicate(item, seen):
+            fresh.append(item)
+    fresh.sort(key=lambda x: (x["kind"] == "UNLOCK", x["published"]), reverse=True)
+
+    messages = []
+    now = time.time()
+    for item in fresh[:MAX_PER_RUN]:
+        is_unlock = item["kind"] == "UNLOCK"
+        label = "🔓 UNLOCK" if is_unlock else "📰 WIADOMOŚĆ"
+        impact = "DANE O ZAPOWIEDZI UNLOCKU" if is_unlock else _impact(
+            item["title"], item["description"]
+        )
+        message = "{} | {}\n<b>{}</b>\n{}".format(
+            label, item["symbol"], html.escape(item["title"]), html.escape(impact)
+        )
+        if item["description"]:
+            message += "\n" + html.escape(item["description"][:500])
+        message += "\nŹródło: " + html.escape(item["link"])
+        messages.append(message)
+        seen.append({
+            "id": item["id"], "symbol": item["symbol"],
+            "title": _normalise(item["title"]), "url": _canonical(item["link"]),
+            "ts": now,
+        })
+    storage["news_seen"] = seen[-MAX_SEEN:]
+    return messages
