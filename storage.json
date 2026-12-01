@@ -6,14 +6,6 @@
         "last_down_alert": null,
         "price_history": [
             {
-                "timestamp": 1796043815.0,
-                "price": 0.003935
-            },
-            {
-                "timestamp": 1796044121.0,
-                "price": 0.003935
-            },
-            {
                 "timestamp": 1796044433.0,
                 "price": 0.003935
             },
@@ -1108,6 +1100,10 @@
             {
                 "timestamp": 1796130772.0,
                 "price": 0.003581
+            },
+            {
+                "timestamp": 1796131391.0,
+                "price": 0.003654
             }
         ],
         "alert_levels": {
@@ -1148,14 +1144,6 @@
         "last_up_alert": null,
         "last_down_alert": 11,
         "price_history": [
-            {
-                "timestamp": 1796043815.0,
-                "price": 0.04466
-            },
-            {
-                "timestamp": 1796044121.0,
-                "price": 0.04463
-            },
             {
                 "timestamp": 1796044433.0,
                 "price": 0.04453
@@ -2251,6 +2239,10 @@
             {
                 "timestamp": 1796130772.0,
                 "price": 0.04847
+            },
+            {
+                "timestamp": 1796131391.0,
+                "price": 0.04815
             }
         ],
         "alert_levels": {
@@ -2289,14 +2281,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796043815.0,
-                "price": 0.00898
-            },
-            {
-                "timestamp": 1796044121.0,
-                "price": 0.00898
-            },
             {
                 "timestamp": 1796044433.0,
                 "price": 0.00898
@@ -3392,6 +3376,10 @@
             {
                 "timestamp": 1796130772.0,
                 "price": 0.009203
+            },
+            {
+                "timestamp": 1796131391.0,
+                "price": 0.009184
             }
         ],
         "alert_levels": {
@@ -3428,14 +3416,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796043815.0,
-                "price": 0.2401
-            },
-            {
-                "timestamp": 1796044121.0,
-                "price": 0.2394
-            },
             {
                 "timestamp": 1796044433.0,
                 "price": 0.2392
@@ -4531,6 +4511,10 @@
             {
                 "timestamp": 1796130772.0,
                 "price": 0.2464
+            },
+            {
+                "timestamp": 1796131391.0,
+                "price": 0.2445
             }
         ],
         "alert_levels": {
@@ -4567,14 +4551,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796043815.0,
-                "price": 0.0002983
-            },
-            {
-                "timestamp": 1796044121.0,
-                "price": 0.0003016
-            },
             {
                 "timestamp": 1796044433.0,
                 "price": 0.0003016
@@ -5670,6 +5646,10 @@
             {
                 "timestamp": 1796130772.0,
                 "price": 0.0003069
+            },
+            {
+                "timestamp": 1796131391.0,
+                "price": 0.0003087
             }
         ],
         "alert_levels": {
@@ -5702,14 +5682,6 @@
     },
     "SKR": {
         "price_history": [
-            {
-                "timestamp": 1796043815.0,
-                "price": 0.0093
-            },
-            {
-                "timestamp": 1796044121.0,
-                "price": 0.009293
-            },
             {
                 "timestamp": 1796044433.0,
                 "price": 0.00929
@@ -6805,6 +6777,10 @@
             {
                 "timestamp": 1796130772.0,
                 "price": 0.009682
+            },
+            {
+                "timestamp": 1796131391.0,
+                "price": 0.009686
             }
         ],
         "alert_levels": {
@@ -6906,6 +6882,41 @@
             "title": "solana ecosystem meme mew collaborates with locus animation studio to launch 3d animation series bitget",
             "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9HdDR3V0xydUhGZ0NVN2NkLXlYa1FDV2NwalRMQWZNVm5xb181UC1HTy1vYmlhS2F5ZnlNV19yNGtYYXhaNzQ1b1UyRk1mV1dfM2k4RzVvZkNMS0dvM3c",
             "ts": 1796130776.4756572
+        },
+        {
+            "id": "160010e57ef49f122083bc6900747ff94a6fc3b24c6c1ea6f207a97fb57b91d8",
+            "symbol": "W",
+            "title": "convert 0 1 uah ukrainian hryvnia to w wormhole bybit",
+            "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5Gbk9XbUt4eGdvV3UxV1pmSllERGo4N0hzc2FFRloyWnZRMmp6RVFxdkRfYzZDakU0bV8wR2diSDhySGVWdlB0VzJDUEZfMnNNUFYxQldTQUNRZw",
+            "ts": 1796131395.0586936
+        },
+        {
+            "id": "4365fc7d66dc9feb6e290f036cdc6b749e2e393c6aaf36cbbd4561a5f2627030",
+            "symbol": "JUP",
+            "title": "here s why jupiter jup price is up binance",
+            "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFA2WmpEWDJENUlBa3o5dXFwdVZYQVR5OU90bEkybGp4SEpsMS03d0MtOHpFdDhFRE40cFQxa1oyd2p4dm1zSHBIR2dTZWhVT2pWc2VBcGFvTU5ib0JlSkw5dVZJSQ",
+            "ts": 1796131395.0586936
+        },
+        {
+            "id": "26a90cad49e65e42bf40cb92c8bf3c4e504b94fb6e992ec9f9931a392ace61a7",
+            "symbol": "MEW",
+            "title": "cat in a dogs world price mew price live charts and marketcap coinbase",
+            "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9iREJaYUZ4U3I1RlFSMDZaUVp1U1JXUUNxQUo2M3VmcmxqelUyc3F3TDlaNlEtUzJ1cDRPRlF5cnRhaTF2UmZMeWtLZ25TS3pwN2c",
+            "ts": 1796131395.0586936
+        },
+        {
+            "id": "af3cd623f38448a2c49a1cb66a43036c82a255f4773b5792e7f8e9e5a3310302",
+            "symbol": "MEW",
+            "title": "cat in a dogs world price mew price today live chart usd converter market capitalization cryptorank",
+            "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5na3UtUFhEMlNPNXpKY1MybzBQemNhMHN4aENUdVZHSkRVZERXaFU1TlJoeVFhOFVlbVlWUC1iUkhYQ1dLU3g1LWdSRHZySnJLVFdFQ0R3THVWeTg",
+            "ts": 1796131395.0586936
+        },
+        {
+            "id": "7f72bf24b96f3340c1e58d541ac0747b829724151c13d7ebb40be5a262c3fba4",
+            "symbol": "MEW",
+            "title": "cat in a dogs world mew forbes",
+            "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE02R2JLWnNCNE1ld2F0d2RyNzNSbGwzZ2lxWERfejNMNTRNN0pOeUdYM0tCMDlVb1FPZ0ZNWG1GaE91OHQ0VE40VnVEY2Q3YURmdUhWbFo5bXVjYk1nVU9lSkVuUk1TTno2NldNQXQyREtpc2pxSm1BTQ",
+            "ts": 1796131395.0586936
         }
     ]
 }
