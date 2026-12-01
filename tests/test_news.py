@@ -18,6 +18,10 @@ class NewsDeduplicationTests(unittest.TestCase):
         raw = '<a href="https://example.com">Read article</a><font color="#6f6f6f">KuCoin</font>'
         self.assertEqual(news._clean(raw), "Read article KuCoin")
 
+    def test_double_escaped_rss_html_is_cleaned(self):
+        raw = '&lt;a href="https://example.com"&gt;Jupiter Price&lt;/a&gt; &lt;font color="#6f6f6f"&gt;Binance&lt;/font&gt;'
+        self.assertEqual(news._clean(raw), "Jupiter Price Binance")
+
     def test_same_item_is_sent_only_once(self):
         item = {
             "symbol": "PYTH",
