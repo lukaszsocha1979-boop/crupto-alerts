@@ -1356,6 +1356,10 @@
             {
                 "timestamp": 1796161677.0,
                 "price": 0.005935
+            },
+            {
+                "timestamp": 1796161998.0,
+                "price": 0.006031
             }
         ],
         "alert_levels": {
@@ -1363,50 +1367,50 @@
                 "up": null,
                 "down": null,
                 "last_alert_at": {
-                    "up_9": 1796154251.0,
                     "up_18": 1796155484.0,
-                    "up_36": 1796152085.0,
-                    "down_9": 1796158582.0
+                    "down_9": 1796158582.0,
+                    "up_9": 1796154251.0,
+                    "up_36": 1796152085.0
                 }
             },
             "30m": {
                 "up": null,
                 "down": null,
                 "last_alert_at": {
-                    "up_9": 1796154560.0,
+                    "up_48": 1796152085.0,
                     "up_18": 1796144340.0,
                     "up_24": 1796151781.0,
                     "up_30": 1796155484.0,
                     "down_9": 1796158582.0,
-                    "up_48": 1796152085.0
+                    "up_9": 1796154560.0
                 }
             },
             "1h": {
                 "up": null,
-                "down": 18.0,
+                "down": 9,
                 "last_alert_at": {
-                    "up_9": 1796150256.0,
+                    "up_48": 1796153941.0,
                     "up_18": 1796156417.0,
-                    "up_54": 1796152085.0,
                     "up_24": 1796151781.0,
                     "down_9": 1796158582.0,
                     "down_18": 1796161058.0,
-                    "up_60": 1796155174.0,
-                    "up_48": 1796153941.0
+                    "up_9": 1796150256.0,
+                    "up_54": 1796152085.0,
+                    "up_60": 1796155174.0
                 }
             },
             "4h": {
                 "up": 42.0,
                 "down": null,
                 "last_alert_at": {
-                    "up_9": 1796147745.0,
                     "up_18": 1796144340.0,
-                    "up_54": 1796159202.0,
-                    "up_90": 1796154866.0,
                     "up_24": 1796150256.0,
+                    "up_9": 1796147745.0,
                     "up_120": 1796155484.0,
                     "up_108": 1796155174.0,
-                    "up_84": 1796154560.0
+                    "up_84": 1796154560.0,
+                    "up_54": 1796159202.0,
+                    "up_90": 1796154866.0
                 }
             },
             "1d": {
@@ -1415,13 +1419,13 @@
                 "last_alert_at": {
                     "up_9": 1796149934.0,
                     "up_78": 1796154866.0,
-                    "up_108": 1796155484.0,
-                    "up_60": 1796153634.0,
                     "up_18": 1796151162.0,
-                    "up_36": 1796151781.0,
                     "up_66": 1796158893.0,
-                    "up_72": 1796153941.0,
                     "down_9": 1796127686.0,
+                    "up_72": 1796153941.0,
+                    "up_108": 1796155484.0,
+                    "up_36": 1796151781.0,
+                    "up_60": 1796153634.0,
                     "up_96": 1796155174.0
                 }
             }
@@ -2785,6 +2789,10 @@
             {
                 "timestamp": 1796161677.0,
                 "price": 0.04983
+            },
+            {
+                "timestamp": 1796161998.0,
+                "price": 0.04974
             }
         ],
         "alert_levels": {
@@ -4175,6 +4183,10 @@
             {
                 "timestamp": 1796161677.0,
                 "price": 0.009073
+            },
+            {
+                "timestamp": 1796161998.0,
+                "price": 0.009073
             }
         ],
         "alert_levels": {
@@ -5563,6 +5575,10 @@
             {
                 "timestamp": 1796161677.0,
                 "price": 0.2431
+            },
+            {
+                "timestamp": 1796161998.0,
+                "price": 0.2419
             }
         ],
         "alert_levels": {
@@ -6951,6 +6967,10 @@
             {
                 "timestamp": 1796161677.0,
                 "price": 0.0003068
+            },
+            {
+                "timestamp": 1796161998.0,
+                "price": 0.0003083
             }
         ],
         "alert_levels": {
@@ -8335,6 +8355,10 @@
             {
                 "timestamp": 1796161677.0,
                 "price": 0.009469
+            },
+            {
+                "timestamp": 1796161998.0,
+                "price": 0.009463
             }
         ],
         "alert_levels": {
@@ -8633,6 +8657,13 @@
             "title": "jupiter tops solana ecosystem rankings with 1 56 billion in weekly trading volume kriptofoni",
             "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBtYU1OMWp6bFhkTDdRU20wU3hlUGJYRE14NTFZbHM5bzZrZWNKR2xUZFBXbDRXazA5OVVZZ19USnRudVRDMHItQUlhVzFzME94YkpoeUpsc3pOTDNjeVhwR0VQMVpTbk1iUGRqOGVyemI3M3ZkYmxnNkVFMA",
             "ts": 1796149936.7514665
+        },
+        {
+            "id": "ffceccb295a693b9cde16136125a5fdf4c99dd30d6bc01909664af7742be3ec7",
+            "symbol": "JUP",
+            "title": "jupiter s jupuary airdrop 616 million in tokens to be distributed today coinmarketcap",
+            "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNTnhYSU1CUzQxSkp4TC1zeWhkQWwyMmRTUmNYa2QtTnZkVEw3UWpsSFl1MjZFWGw1THNpb0FNT0JBbEc2M2xTbFZxdWtkalFWTWRGb25JczdKaHNCV2JZX0Y5ZFlObjJqanRINkZmSzdQOFZkYXpyYmZKTEYwYk9CT01OSjhiS2t6enJ2cHNNcDdIVDBFckd1cGNDZENEM1E1V2lpMHhRNm9na3pHWkYxa252cGo2b1hMM0E",
+            "ts": 1796162000.6295805
         }
     ]
 }
