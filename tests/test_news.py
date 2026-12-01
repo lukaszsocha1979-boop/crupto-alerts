@@ -22,6 +22,14 @@ class NewsDeduplicationTests(unittest.TestCase):
         raw = '&lt;a href="https://example.com"&gt;Jupiter Price&lt;/a&gt; &lt;font color="#6f6f6f"&gt;Binance&lt;/font&gt;'
         self.assertEqual(news._clean(raw), "Jupiter Price Binance")
 
+    def test_irrelevant_w_currency_conversion_is_filtered(self):
+        self.assertFalse(news._is_relevant("W", "Przelicz 0,1 UAH na W (hrywna ukraińska) - Bybit"))
+        self.assertTrue(news._is_relevant("W", "Wormhole announces a new integration"))
+
+    def test_relevant_jup_and_mew_headlines_are_kept(self):
+        self.assertTrue(news._is_relevant("JUP", "Jupiter price rises - Binance"))
+        self.assertTrue(news._is_relevant("MEW", "Cat in a dogs world token update"))
+
     def test_same_item_is_sent_only_once(self):
         item = {
             "symbol": "PYTH",
