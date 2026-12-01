@@ -52,6 +52,17 @@ class NewsDeduplicationTests(unittest.TestCase):
             "PYTH", "Pyth Network expands in China with 42 new equities"
         ))
 
+    def test_exact_recent_cryptoslate_style_market_headlines_are_filtered(self):
+        self.assertFalse(news._is_relevant(
+            "PYTH", "Pyth Network (PYTH) Drops 3.07 Points Amid Market Pullback"
+        ))
+        self.assertFalse(news._is_relevant(
+            "JUP", "Token JUP Jupiter Drops 3.87% Amid Weak Crypto Market"
+        ))
+        self.assertFalse(news._is_relevant(
+            "JUP", "Jupiter (JUP) Drops 3.87% Amid Broad Cryptocurrency Market Weakness"
+        ))
+
     def test_old_news_is_rejected_by_publication_date(self):
         item = {
             "kind": "NEWS",
