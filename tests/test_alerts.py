@@ -18,7 +18,7 @@ class PriceAlertTests(unittest.TestCase):
         self.assertTrue(alerts._valid_level(48))
         self.assertTrue(alerts._valid_level(42))
 
-    def test_per_token_cooldown_queues_new_price_signal(self):
+    def test_new_price_threshold_is_sent_immediately(self):
         now = 2_000_000_000
         state = {
             "ZEUS": {
@@ -31,30 +31,13 @@ class PriceAlertTests(unittest.TestCase):
         with patch.object(alerts.time, "time", return_value=now), \
              patch.object(alerts, "load_storage", return_value=state), \
              patch.object(alerts, "save_storage"):
-            first_message = alerts.check_alerts(
-                {"ZEUS": {"price": 142.0}}, persist=False
+            message = alerts.check_alerts(
+                {"ZEUS": {"price": 110.0}}, persist=False
             )[0]
 
-        self.assertIn("ZEUS", first_message)
-        self.assertIn("15m", first_message)
-        self.assertEqual(state["ZEUS"]["last_price_alert_at"], now)
-
-        # Pięć minut później pojawia się wyższy próg. Nie wysyłamy
-        # kolejnego powiadomienia, ale zachowujemy najnowszy sygnał.
-        state["ZEUS"]["price_history"].append(
-            {"timestamp": now + 300 - 900, "price": 100.0}
-        )
-        with patch.object(alerts.time, "time", return_value=now + 300), \
-             patch.object(alerts, "load_storage", return_value=state), \
-             patch.object(alerts, "save_storage"):
-            second_message, updated = alerts.check_alerts(
-                {"ZEUS": {"price": 155.0}}, persist=False
-            )
-
-        self.assertIsNone(second_message)
-        pending = updated["ZEUS"]["pending_price_alerts"]
-        self.assertTrue(any("15m" in message and "55.00%" in message
-                            for message in pending.values()))
+        self.assertIn("ZEUS", message)
+        self.assertIn("+10.00%", message)
+        self.assertIn("próg 9%", message)
 
     def test_opposite_directions_have_separate_levels(self):
         level, signal = alerts._update_alert_level(None, 42, None, 1000)
