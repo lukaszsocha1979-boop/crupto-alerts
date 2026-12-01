@@ -6,14 +6,6 @@
         "last_down_alert": null,
         "price_history": [
             {
-                "timestamp": 1796046892.0,
-                "price": 0.003971
-            },
-            {
-                "timestamp": 1796047203.0,
-                "price": 0.003971
-            },
-            {
                 "timestamp": 1796047518.0,
                 "price": 0.003971
             },
@@ -1088,6 +1080,10 @@
             {
                 "timestamp": 1796133833.0,
                 "price": 0.003599
+            },
+            {
+                "timestamp": 1796134451.0,
+                "price": 0.003485
             }
         ],
         "alert_levels": {
@@ -1128,14 +1124,6 @@
         "last_up_alert": null,
         "last_down_alert": 11,
         "price_history": [
-            {
-                "timestamp": 1796046892.0,
-                "price": 0.0442
-            },
-            {
-                "timestamp": 1796047203.0,
-                "price": 0.04397
-            },
             {
                 "timestamp": 1796047518.0,
                 "price": 0.04393
@@ -2211,6 +2199,10 @@
             {
                 "timestamp": 1796133833.0,
                 "price": 0.04773
+            },
+            {
+                "timestamp": 1796134451.0,
+                "price": 0.04775
             }
         ],
         "alert_levels": {
@@ -2249,14 +2241,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796046892.0,
-                "price": 0.008895
-            },
-            {
-                "timestamp": 1796047203.0,
-                "price": 0.008852
-            },
             {
                 "timestamp": 1796047518.0,
                 "price": 0.00885
@@ -3332,6 +3316,10 @@
             {
                 "timestamp": 1796133833.0,
                 "price": 0.009129
+            },
+            {
+                "timestamp": 1796134451.0,
+                "price": 0.009186
             }
         ],
         "alert_levels": {
@@ -3368,14 +3356,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796046892.0,
-                "price": 0.2374
-            },
-            {
-                "timestamp": 1796047203.0,
-                "price": 0.2352
-            },
             {
                 "timestamp": 1796047518.0,
                 "price": 0.2355
@@ -4451,6 +4431,10 @@
             {
                 "timestamp": 1796133833.0,
                 "price": 0.2437
+            },
+            {
+                "timestamp": 1796134451.0,
+                "price": 0.2434
             }
         ],
         "alert_levels": {
@@ -4487,14 +4471,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796046892.0,
-                "price": 0.0002977
-            },
-            {
-                "timestamp": 1796047203.0,
-                "price": 0.0002969
-            },
             {
                 "timestamp": 1796047518.0,
                 "price": 0.0002969
@@ -5570,6 +5546,10 @@
             {
                 "timestamp": 1796133833.0,
                 "price": 0.0003053
+            },
+            {
+                "timestamp": 1796134451.0,
+                "price": 0.0003048
             }
         ],
         "alert_levels": {
@@ -5602,14 +5582,6 @@
     },
     "SKR": {
         "price_history": [
-            {
-                "timestamp": 1796046892.0,
-                "price": 0.009187
-            },
-            {
-                "timestamp": 1796047203.0,
-                "price": 0.009168
-            },
             {
                 "timestamp": 1796047518.0,
                 "price": 0.00915
@@ -6684,6 +6656,10 @@
             },
             {
                 "timestamp": 1796133833.0,
+                "price": 0.009599
+            },
+            {
+                "timestamp": 1796134451.0,
                 "price": 0.009599
             }
         ],
