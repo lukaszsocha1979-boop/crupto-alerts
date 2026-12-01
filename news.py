@@ -113,6 +113,15 @@ def _impact(title, description):
     return "DO WERYFIKACJI"
 
 
+def _impact_icon(impact):
+    """Kolorowy, prosty znacznik kierunku wpływu wiadomości."""
+    if impact == "MOŻLIWY POZYTYWNY WPŁYW":
+        return "🟢"
+    if impact == "MOŻLIWY NEGATYWNY WPŁYW":
+        return "🔴"
+    return "🔵"
+
+
 def _is_relevant(symbol, title, description=""):
     """Keep project-specific news; reject ticker collisions and price-directory pages."""
     text = _normalise(title + " " + description)
@@ -345,13 +354,15 @@ def get_news(storage=None):
         impact = "DANE O ZAPOWIEDZI UNLOCKU" if is_unlock else _impact(
             item["title"], item["description"]
         )
+        impact_icon = "🔵" if is_unlock else _impact_icon(impact)
         display_title = item["title"]
         display_description = item["description"]
         if not is_unlock:
             display_title = _translate_to_polish(item["title"])
             display_description = _translate_to_polish(item["description"][:500])
         message = "{} | {}\n<b>{}</b>\n{}".format(
-            label, item["symbol"], html.escape(display_title), html.escape(impact)
+            label, item["symbol"], html.escape(display_title),
+            html.escape(impact_icon + " " + impact)
         )
         if display_description:
             message += "\n" + html.escape(display_description[:500])
