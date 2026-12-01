@@ -35,6 +35,12 @@ HISTORY_SECONDS = 24 * 60 * 60 + 10 * 60
 # Dopuszczalne odchylenie przy wyszukiwaniu ceny historycznej.
 TIME_TOLERANCE_SECONDS = 7 * 60
 
+# Ten sam próg dla tokena/interwału/kierunku może wrócić po godzinie.
+SAME_LEVEL_COOLDOWN_SECONDS = 60 * 60
+
+# Próg uzbraja się ponownie dopiero po cofnięciu o 2 punkty procentowe.
+ALERT_REARM_HYSTERESIS_PERCENT = 2
+
 
 INTERVALS = {
     "15m": 15 * 60,
@@ -93,38 +99,50 @@ def _highest_reached_level(change):
     return max(reached) if reached else None
 
 
-def _update_alert_level(previous_level, current_change):
+def _update_alert_level(
+    previous_level,
+    current_change,
+    last_alert_at,
+    current_time
+):
     """
-    Aktualizuje poziom alertu.
+    Aktualizuje próg i decyduje o wysłaniu alertu.
 
-    Zwraca:
-    - nowy zapamiętany poziom,
-    - poziom, dla którego należy wysłać alert.
-
-    Po zejściu poniżej poprzedniego progu
-    próg zostaje ponownie uzbrojony.
+    Wyższy próg wysyłany jest od razu. Ten sam próg można ponowić
+    najwcześniej po godzinie i dopiero po cofnięciu zmiany o 2 p.p.
     """
+    magnitude = abs(current_change)
+    highest = _highest_reached_level(magnitude)
 
-    highest = _highest_reached_level(current_change)
+    if previous_level is None or not _valid_level(previous_level):
+        new_level = highest
+        candidate = highest
+    else:
+        previous_level = float(previous_level)
 
-    if previous_level is None:
-        return highest, highest
+        if highest is not None and highest > previous_level:
+            new_level = highest
+            candidate = highest
+        elif highest == previous_level:
+            return previous_level, None
+        elif magnitude <= previous_level - ALERT_REARM_HYSTERESIS_PERCENT:
+            # Wyraźne cofnięcie: wyższy próg jest ponownie uzbrojony.
+            new_level = highest
+            candidate = None
+        else:
+            # Małe wahanie wokół progu nie uzbraja go ponownie.
+            return previous_level, None
 
-    if not _valid_level(previous_level):
-        return highest, highest
+    if candidate is None:
+        return new_level, None
 
-    previous_level = float(previous_level)
+    if (
+        last_alert_at is not None
+        and current_time - float(last_alert_at) < SAME_LEVEL_COOLDOWN_SECONDS
+    ):
+        return new_level, None
 
-    if highest is None:
-        return None, None
-
-    if highest > previous_level:
-        return highest, highest
-
-    if highest < previous_level:
-        return highest, None
-
-    return previous_level, None
+    return new_level, candidate
 
 
 def _find_price(history, target_time):
@@ -260,12 +278,23 @@ def check_alerts(market, persist=True):
 
                 interval_state["down"] = None
 
+                alert_history = interval_state.setdefault("last_alert_at", {})
+                if not isinstance(alert_history, dict):
+                    alert_history = {}
+                    interval_state["last_alert_at"] = alert_history
+
+                level_key = f"up_{_highest_reached_level(change)}"
                 new_level, alert_level = _update_alert_level(
                     interval_state.get("up"),
-                    change
+                    change,
+                    alert_history.get(level_key),
+                    current_time
                 )
 
                 interval_state["up"] = new_level
+
+                if alert_level is not None:
+                    alert_history[f"up_{alert_level}"] = current_time
 
                 if alert_level is not None:
 
@@ -280,12 +309,23 @@ def check_alerts(market, persist=True):
 
                 interval_state["up"] = None
 
+                alert_history = interval_state.setdefault("last_alert_at", {})
+                if not isinstance(alert_history, dict):
+                    alert_history = {}
+                    interval_state["last_alert_at"] = alert_history
+
+                level_key = f"down_{_highest_reached_level(change)}"
                 new_level, alert_level = _update_alert_level(
                     interval_state.get("down"),
-                    change
+                    change,
+                    alert_history.get(level_key),
+                    current_time
                 )
 
                 interval_state["down"] = new_level
+
+                if alert_level is not None:
+                    alert_history[f"down_{alert_level}"] = current_time
 
                 if alert_level is not None:
 
