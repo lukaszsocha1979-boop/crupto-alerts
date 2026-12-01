@@ -16,7 +16,7 @@ TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 BIRDEYE_API_KEY = os.getenv("BIRDEYE_API_KEY")
 
 # Progi alertów cenowych
-NEXT_PRICE_ALERT_STEP = 6
+NEXT_PRICE_ALERT_STEP = 12
 
 # Kolejne progi:
 # 9%, 18%, 24%, 30%, 36%, 42%...
