@@ -140,7 +140,9 @@ def _update_alert_level(
         last_alert_at is not None
         and current_time - float(last_alert_at) < SAME_LEVEL_COOLDOWN_SECONDS
     ):
-        return new_level, None
+        # Nie zużywaj ponownego uzbrojenia: po upływie cooldownu
+        # warunek alertu ma zostać sprawdzony ponownie.
+        return previous_level, None
 
     return new_level, candidate
 
