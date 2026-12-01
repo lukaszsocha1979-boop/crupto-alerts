@@ -357,39 +357,10 @@ def check_alerts(market, persist=True):
 
         token["alert_levels"] = alert_levels
 
-        # Zbierz wszystkie interwały dla tokena w jeden alert i ogranicz
-        # częstotliwość do jednego powiadomienia cenowego na 15 minut.
-        last_token_price_alert = token.get("last_price_alert_at")
-        try:
-            last_token_price_alert = (
-                float(last_token_price_alert)
-                if last_token_price_alert is not None else None
-            )
-        except (TypeError, ValueError):
-            last_token_price_alert = None
-
-        pending_price_alerts = token.get("pending_price_alerts", {})
-        if not isinstance(pending_price_alerts, dict):
-            pending_price_alerts = {}
-
-        # Zachowaj najnowszy sygnał dla każdego interwału, zamiast go gubić
-        # podczas cooldownu. Po jego upływie wyślij zbiorcze podsumowanie.
-        for price_message in token_price_messages:
-            parts = price_message.split()
-            interval_key = parts[-3] if len(parts) >= 3 else price_message
-            direction_key = "up" if "+" in price_message else "down"
-            pending_price_alerts[f"{interval_key}_{direction_key}"] = price_message
-
-        cooldown_finished = (
-            last_token_price_alert is None
-            or current_time - last_token_price_alert >= TOKEN_PRICE_ALERT_COOLDOWN_SECONDS
-        )
-        if pending_price_alerts and cooldown_finished:
-            messages.extend(pending_price_alerts.values())
-            pending_price_alerts = {}
-            token["last_price_alert_at"] = current_time
-
-        token["pending_price_alerts"] = pending_price_alerts
+        # Nowe progi wysyłamy od razu — bez globalnego cooldownu tokena.
+        # Cooldown i histereza dotyczą wyłącznie powtórzenia tego samego progu.
+        if token_price_messages:
+            messages.extend(token_price_messages)
 
         # Alerty wolumenowe.
         start_volume = token.get("start_volume")
