@@ -110,7 +110,7 @@ def _impact(title, description):
 
 
 def _is_relevant(symbol, title, description=""):
-    """Reject ambiguous ticker matches and generic token quote pages."""
+    """Keep project-specific news; reject ticker collisions and price-directory pages."""
     text = _normalise(title + " " + description)
     rules = {
         "ZEUS": ("zeus network", "zeus crypto", "zeus token"),
@@ -124,17 +124,17 @@ def _is_relevant(symbol, title, description=""):
         return False
 
     title_text = _normalise(title)
+    # These are evergreen quote/price pages, not news about project developments.
     noise_phrases = (
         "convert", "converter", "currency converter", "calculator",
         "live price", "price today", "price chart", "price market cap",
         "market cap chart", "token price", "coin price", "przelicz",
-        "konwertuj", "kurs wymiany", "wykres na zywo",
+        "konwertuj", "kurs wymiany", "wykres na zywo", "price prediction",
+        "price analysis", "price forecast", "price rises", "price is rising",
+        "why price", "price of", "cena", "wykres", "capitalization",
+        "market capitalization", "market cap", "quote",
     )
     if any(phrase in title_text for phrase in noise_phrases):
-        return False
-    if symbol == "MEW" and any(term in title_text for term in (
-        "price", "market cap", "chart", "coin price", "cena", "wykres"
-    )):
         return False
     return True
 
