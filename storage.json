@@ -6,14 +6,6 @@
         "last_down_alert": null,
         "price_history": [
             {
-                "timestamp": 1796048125.0,
-                "price": 0.003942
-            },
-            {
-                "timestamp": 1796048431.0,
-                "price": 0.003951
-            },
-            {
                 "timestamp": 1796048750.0,
                 "price": 0.003951
             },
@@ -1080,6 +1072,10 @@
             {
                 "timestamp": 1796135072.0,
                 "price": 0.003569
+            },
+            {
+                "timestamp": 1796135678.0,
+                "price": 0.003552
             }
         ],
         "alert_levels": {
@@ -1120,14 +1116,6 @@
         "last_up_alert": null,
         "last_down_alert": 11,
         "price_history": [
-            {
-                "timestamp": 1796048125.0,
-                "price": 0.04384
-            },
-            {
-                "timestamp": 1796048431.0,
-                "price": 0.0438
-            },
             {
                 "timestamp": 1796048750.0,
                 "price": 0.0438
@@ -2195,6 +2183,10 @@
             {
                 "timestamp": 1796135072.0,
                 "price": 0.04792
+            },
+            {
+                "timestamp": 1796135678.0,
+                "price": 0.04755
             }
         ],
         "alert_levels": {
@@ -2233,14 +2225,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796048125.0,
-                "price": 0.00885
-            },
-            {
-                "timestamp": 1796048431.0,
-                "price": 0.00885
-            },
             {
                 "timestamp": 1796048750.0,
                 "price": 0.008851
@@ -3308,6 +3292,10 @@
             {
                 "timestamp": 1796135072.0,
                 "price": 0.009186
+            },
+            {
+                "timestamp": 1796135678.0,
+                "price": 0.009194
             }
         ],
         "alert_levels": {
@@ -3344,14 +3332,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796048125.0,
-                "price": 0.2341
-            },
-            {
-                "timestamp": 1796048431.0,
-                "price": 0.2347
-            },
             {
                 "timestamp": 1796048750.0,
                 "price": 0.2365
@@ -4419,6 +4399,10 @@
             {
                 "timestamp": 1796135072.0,
                 "price": 0.2437
+            },
+            {
+                "timestamp": 1796135678.0,
+                "price": 0.2416
             }
         ],
         "alert_levels": {
@@ -4455,14 +4439,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796048125.0,
-                "price": 0.0002969
-            },
-            {
-                "timestamp": 1796048431.0,
-                "price": 0.000298
-            },
             {
                 "timestamp": 1796048750.0,
                 "price": 0.0002965
@@ -5530,6 +5506,10 @@
             {
                 "timestamp": 1796135072.0,
                 "price": 0.0003044
+            },
+            {
+                "timestamp": 1796135678.0,
+                "price": 0.0003044
             }
         ],
         "alert_levels": {
@@ -5562,14 +5542,6 @@
     },
     "SKR": {
         "price_history": [
-            {
-                "timestamp": 1796048125.0,
-                "price": 0.009135
-            },
-            {
-                "timestamp": 1796048431.0,
-                "price": 0.009148
-            },
             {
                 "timestamp": 1796048750.0,
                 "price": 0.009149
@@ -6637,6 +6609,10 @@
             {
                 "timestamp": 1796135072.0,
                 "price": 0.009599
+            },
+            {
+                "timestamp": 1796135678.0,
+                "price": 0.00966
             }
         ],
         "alert_levels": {
@@ -6892,6 +6868,13 @@
             "title": "jupiter reclaims 71 of solana dex aggregator volume first time since july crypto briefing",
             "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBQaU9OSEtXMGRXa1JvUUJCN2lob0RmMEtCZzZNQ3o1YzA5bnhFd2ViUmwwNHhUVG5oSFNrY3FPenFHOXlac244SmtjeUtSaFRIRGdRd0pKUlNyNVZCVWJnRjBxcGFkdFJGS19USkMzQl9kNFZQaC1pUVRiVQ",
             "ts": 1796133835.6264842
+        },
+        {
+            "id": "c09b3e351c8edc4be19f2a9824b45e5aab3456947dec2302196181e4238ef154",
+            "symbol": "W",
+            "title": "wormhole launches in house bug bounty platform offers up to 500 000 usdc bloomingbit",
+            "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1Lcl9ZUVBhaUx6a0ZTTHpaOFlTcmVESFBOaWVmQy1ybkJ1MmEtUXdqSVVqeXNCWGZSLTFZS0JKRXhrdnF2UTBGNkdDWWlpLUF2SlFuRg",
+            "ts": 1796135680.9704897
         }
     ]
 }
