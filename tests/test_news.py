@@ -41,6 +41,17 @@ class NewsDeduplicationTests(unittest.TestCase):
         self.assertFalse(news._is_relevant("MEW", "Kot w psim świecie Cena MEW dzisiaj - CryptoRank"))
         self.assertFalse(news._is_relevant("PYTH", "Pyth price chart and market cap"))
 
+    def test_market_only_price_commentary_is_filtered_but_developments_are_kept(self):
+        self.assertFalse(news._is_relevant(
+            "PYTH", "Pyth Network drops 3.07 points amid market pullback"
+        ))
+        self.assertFalse(news._is_relevant(
+            "JUP", "Jupiter JUP drops 3.87% amid weak crypto market"
+        ))
+        self.assertTrue(news._is_relevant(
+            "PYTH", "Pyth Network expands in China with 42 new equities"
+        ))
+
     def test_old_news_is_rejected_by_publication_date(self):
         item = {
             "kind": "NEWS",
