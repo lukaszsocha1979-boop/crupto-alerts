@@ -28,6 +28,28 @@ class StorageMergeTests(unittest.TestCase):
 
 
 class NewsDeduplicationTests(unittest.TestCase):
+    def test_news_impact_icons_match_direction(self):
+        self.assertEqual(news._impact_icon("MOŻLIWY POZYTYWNY WPŁYW"), "🟢")
+        self.assertEqual(news._impact_icon("MOŻLIWY NEGATYWNY WPŁYW"), "🔴")
+        self.assertEqual(news._impact_icon("DO WERYFIKACJI"), "🔵")
+
+    def test_rendered_news_contains_colored_impact_icon(self):
+        item = {
+            "symbol": "PYTH",
+            "title": "Pyth Network announces a new integration",
+            "link": "https://example.com/pyth-news",
+            "published": "Tue, 01 Dec 2026 10:00:00 GMT",
+            "description": "New integration announced",
+            "kind": "NEWS",
+        }
+        storage = {}
+        with patch.object(news, "_fetch_rss", return_value=[item]), patch.object(
+            news, "_fetch_unlocks", return_value=[]
+        ), patch.object(news, "_translate_to_polish", side_effect=lambda value: value):
+            result = news.get_news(storage)
+        self.assertEqual(len(result), 1)
+        self.assertIn("🟢 MOŻLIWY POZYTYWNY WPŁYW", result[0])
+
     def test_translation_to_polish(self):
         class FakeResponse:
             def raise_for_status(self):
