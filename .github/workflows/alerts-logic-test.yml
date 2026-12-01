@@ -85,8 +85,8 @@ jobs:
 
           expect_alert(110, 9, "up")
           expect_no_alert(111)
-          expect_no_alert(108)
-          expect_alert(110, 9, "up")
+          expect_no_alert(108)  # 1 p.p. cofnięcia nie uzbraja progu
+          expect_no_alert(110)  # brak ponownego alertu przy wahaniu
 
           expect_alert(120, 18, "up")
           expect_alert(124, 24, "up")
@@ -99,14 +99,22 @@ jobs:
 
           expect_alert(90, 9, "down")
           expect_no_alert(89)
-          expect_no_alert(92)
-          expect_alert(90, 9, "down")
+          expect_no_alert(92)  # 1 p.p. cofnięcia nie uzbraja progu
+          expect_no_alert(90)  # brak ponownego alertu przy wahaniu
 
           expect_alert(80, 18, "down")
           expect_alert(76, 24, "down")
           expect_alert(70, 30, "down")
           expect_alert(64, 36, "down")
           expect_alert(58, 42, "down")
+
+          # Histereza i czasowe ograniczenie powtórek.
+          assert alerts._update_alert_level(9, 8, None, now) == (9, None)
+          assert alerts._update_alert_level(9, 6.5, None, now) == (None, None)
+          assert alerts._update_alert_level(9, 10, now - 1800, now) == (9, None)
+          assert alerts._update_alert_level(9, 10, now - 3600, now) == (9, 9)
+          assert alerts._update_alert_level(9, 18, now, now) == (18, 18)
+          print("OK: histereza, cooldown 60 min i natychmiastowy alert wyższego progu")
 
           # WSZYSTKIE INTERWAŁY
           storage_box.clear()
