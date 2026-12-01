@@ -61,6 +61,25 @@ def _percent_change(old_price, new_price):
     return ((new_price - old_price) / old_price) * 100
 
 
+def _format_price(price):
+    """Czytelna cena USD z dokładnością dopasowaną do skali tokena."""
+    if price >= 100:
+        decimals = 2
+    elif price >= 1:
+        decimals = 4
+    elif price >= 0.01:
+        decimals = 6
+    elif price >= 0.0001:
+        decimals = 8
+    elif price >= 0.000001:
+        decimals = 10
+    else:
+        decimals = 12
+
+    formatted = f"{price:,.{decimals}f}".rstrip("0").rstrip(".")
+    return f"${formatted}"
+
+
 def _valid_level(level):
     """Sprawdza, czy zapisany próg należy do aktualnej skali."""
 
@@ -313,7 +332,7 @@ def check_alerts(market, persist=True):
                     token_price_messages.append(
                         f"{GREEN} {symbol} "
                         f"+{change:.2f}% / {interval_name} "
-                        f"(próg {alert_level}%)"
+                        f"(próg {alert_level}%) | Cena: {_format_price(price)}"
                     )
 
             # Ruch spadkowy.
@@ -344,7 +363,7 @@ def check_alerts(market, persist=True):
                     token_price_messages.append(
                         f"{RED} {symbol} "
                         f"{change:.2f}% / {interval_name} "
-                        f"(próg -{alert_level}%)"
+                        f"(próg -{alert_level}%) | Cena: {_format_price(price)}"
                     )
 
             # Powrót dokładnie do poziomu odniesienia.
@@ -386,7 +405,7 @@ def check_alerts(market, persist=True):
 
                         messages.append(
                             f"{BLUE} {symbol} "
-                            f"Wolumen +{volume_change:.0f}%"
+                            f"Wolumen +{volume_change:.0f}% | Cena: {_format_price(price)}"
                         )
 
                         token["start_volume"] = volume
