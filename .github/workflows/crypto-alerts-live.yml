@@ -50,17 +50,22 @@ jobs:
           CRYPTORANK_API_KEY: ${{ secrets.CRYPTORANK_API_KEY }}
         run: python main.py
 
-      - name: Zapisz historię cen
+      - name: Scal i zapisz historię alertów
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          set -e
+          cp storage.json /tmp/storage-local.json
+          git fetch origin main
+          git show origin/main:storage.json > /tmp/storage-remote.json
+          python merge_storage.py /tmp/storage-remote.json /tmp/storage-local.json /tmp/storage-merged.json
+          # Przenieś commit na najnowszy main, a następnie zapisz scalony stan.
+          git reset --mixed origin/main
+          cp /tmp/storage-merged.json storage.json
           git add storage.json
           if git diff --cached --quiet; then
             echo "Brak zmian w storage.json."
           else
             git commit -m "Update crypto alerts storage"
-            git pull --rebase origin main
-            git push
+            git push origin HEAD:main
           fi
 
       # GitHub może pomijać lub opóźniać schedule. Każdy przebieg uruchamia
