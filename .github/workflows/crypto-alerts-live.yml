@@ -9,7 +9,7 @@ on:
       - '.github/workflows/crypto-alerts-live.yml'
   schedule:
     # Jeden przebieg co 5 minut; bez samowyzwalania i długiego oczekiwania runnera.
-    - cron: '*/5 * * * *'
+    - cron: '2-59/5 * * * *'
 
 concurrency:
   group: crypto-alerts
