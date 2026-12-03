@@ -6,10 +6,6 @@
         "last_down_alert": null,
         "price_history": [
             {
-                "timestamp": 1796068491.0,
-                "price": 0.003847
-            },
-            {
                 "timestamp": 1796068805.0,
                 "price": 0.003847
             },
@@ -2004,6 +2000,10 @@
             {
                 "timestamp": 1796323596.0,
                 "price": 0.004485
+            },
+            {
+                "timestamp": 1796323902.0,
+                "price": 0.004485
             }
         ],
         "alert_levels": {
@@ -2011,53 +2011,53 @@
                 "up": null,
                 "down": null,
                 "last_alert_at": {
+                    "up_18": 1796155484.0,
                     "down_9": 1796207267.0,
                     "up_36": 1796152085.0,
-                    "up_9": 1796205424.0,
-                    "up_18": 1796155484.0
+                    "up_9": 1796205424.0
                 }
             },
             "30m": {
                 "up": null,
                 "down": null,
                 "last_alert_at": {
-                    "down_9": 1796207267.0,
-                    "up_30": 1796155484.0,
-                    "up_9": 1796203871.0,
                     "up_48": 1796152085.0,
                     "up_24": 1796182035.0,
-                    "up_18": 1796206346.0
+                    "up_18": 1796206346.0,
+                    "down_9": 1796207267.0,
+                    "up_30": 1796155484.0,
+                    "up_9": 1796203871.0
                 }
             },
             "1h": {
                 "up": null,
                 "down": null,
                 "last_alert_at": {
-                    "down_9": 1796209112.0,
-                    "up_60": 1796155174.0,
-                    "up_9": 1796219004.0,
+                    "up_54": 1796152085.0,
                     "up_48": 1796153941.0,
                     "up_24": 1796182035.0,
-                    "down_18": 1796166619.0,
                     "up_18": 1796205424.0,
-                    "up_54": 1796152085.0
+                    "up_60": 1796155174.0,
+                    "down_9": 1796209112.0,
+                    "up_9": 1796219004.0,
+                    "down_18": 1796166619.0
                 }
             },
             "4h": {
                 "up": null,
                 "down": null,
                 "last_alert_at": {
-                    "up_108": 1796155174.0,
-                    "up_90": 1796154866.0,
-                    "up_9": 1796203871.0,
-                    "up_18": 1796183568.0,
                     "up_54": 1796159202.0,
-                    "up_120": 1796155484.0,
-                    "down_9": 1796220549.0,
-                    "up_24": 1796182035.0,
-                    "down_30": 1796169707.0,
-                    "down_18": 1796174019.0,
                     "down_24": 1796166619.0,
+                    "up_18": 1796183568.0,
+                    "up_120": 1796155484.0,
+                    "down_30": 1796169707.0,
+                    "up_9": 1796203871.0,
+                    "down_18": 1796174019.0,
+                    "up_24": 1796182035.0,
+                    "down_9": 1796220549.0,
+                    "up_90": 1796154866.0,
+                    "up_108": 1796155174.0,
                     "up_84": 1796154560.0
                 }
             },
@@ -2065,20 +2065,20 @@
                 "up": null,
                 "down": 18.0,
                 "last_alert_at": {
-                    "up_72": 1796153941.0,
-                    "up_78": 1796182035.0,
-                    "up_42": 1796203871.0,
-                    "up_66": 1796206346.0,
-                    "up_30": 1796202645.0,
-                    "up_9": 1796149934.0,
                     "up_54": 1796219311.0,
-                    "down_9": 1796127686.0,
-                    "up_96": 1796155174.0,
+                    "up_72": 1796153941.0,
+                    "up_18": 1796151162.0,
                     "up_60": 1796153634.0,
+                    "up_66": 1796206346.0,
                     "up_36": 1796151781.0,
-                    "up_108": 1796155484.0,
+                    "up_96": 1796155174.0,
+                    "up_9": 1796149934.0,
                     "down_18": 1796283163.0,
-                    "up_18": 1796151162.0
+                    "up_42": 1796203871.0,
+                    "down_9": 1796127686.0,
+                    "up_30": 1796202645.0,
+                    "up_108": 1796155484.0,
+                    "up_78": 1796182035.0
                 }
             }
         },
@@ -2090,10 +2090,6 @@
         "last_up_alert": null,
         "last_down_alert": 11,
         "price_history": [
-            {
-                "timestamp": 1796068491.0,
-                "price": 0.04411
-            },
             {
                 "timestamp": 1796068805.0,
                 "price": 0.0441
@@ -4089,6 +4085,10 @@
             {
                 "timestamp": 1796323596.0,
                 "price": 0.04486
+            },
+            {
+                "timestamp": 1796323902.0,
+                "price": 0.04493
             }
         ],
         "alert_levels": {
@@ -4128,10 +4128,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796068491.0,
-                "price": 0.008866
-            },
             {
                 "timestamp": 1796068805.0,
                 "price": 0.008866
@@ -6127,6 +6123,10 @@
             {
                 "timestamp": 1796323596.0,
                 "price": 0.008711
+            },
+            {
+                "timestamp": 1796323902.0,
+                "price": 0.008711
             }
         ],
         "alert_levels": {
@@ -6164,10 +6164,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796068491.0,
-                "price": 0.2421
-            },
             {
                 "timestamp": 1796068805.0,
                 "price": 0.2421
@@ -8163,6 +8159,10 @@
             {
                 "timestamp": 1796323596.0,
                 "price": 0.2228
+            },
+            {
+                "timestamp": 1796323902.0,
+                "price": 0.2236
             }
         ],
         "alert_levels": {
@@ -8202,10 +8202,6 @@
         "last_up_alert": null,
         "last_down_alert": null,
         "price_history": [
-            {
-                "timestamp": 1796068491.0,
-                "price": 0.0002918
-            },
             {
                 "timestamp": 1796068805.0,
                 "price": 0.0002916
@@ -10201,6 +10197,10 @@
             {
                 "timestamp": 1796323596.0,
                 "price": 0.0002922
+            },
+            {
+                "timestamp": 1796323902.0,
+                "price": 0.0002931
             }
         ],
         "alert_levels": {
@@ -10234,10 +10234,6 @@
     },
     "SKR": {
         "price_history": [
-            {
-                "timestamp": 1796068491.0,
-                "price": 0.009299
-            },
             {
                 "timestamp": 1796068805.0,
                 "price": 0.009299
@@ -12233,6 +12229,10 @@
             {
                 "timestamp": 1796323596.0,
                 "price": 0.008621
+            },
+            {
+                "timestamp": 1796323902.0,
+                "price": 0.008569
             }
         ],
         "alert_levels": {
@@ -12594,6 +12594,13 @@
             "title": "hydration exploit fake wormhole price feed lets hacker drain 2 23m in eth the crypto times",
             "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQX2JOS0RGZmFsSTY1QmdzOGlBSGlWZFNlTVVKZ2o4N3ZfNnBJbjVRRXNfc1Z3cFRrdkRLeHZjNkVXY3ZlNndtWGpWRk85TUs3N2FCdVQ2d3J5NFVOTGpxVTN4X0wtX2NLNlVfMTZLbjhRNVNiSENRY3ZaWHRLbUNfLTZPTzdlQjBzMlRxaEVxRVpFVm9UbzlxRUNzU2w5ME55OHA2ZzFwUW5TdVgxcjlHRHVB",
             "ts": 1796323598.5040615
+        },
+        {
+            "id": "e778df4bc4698e3e48de695d651e2b238eabb80d83db08cb3e5f859574eed658",
+            "symbol": "JUP",
+            "title": "jupiter adds plume vaults nopal strategy to its solana vaults beta for usdc lending crypto briefing",
+            "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4tTjhmZHA1eExfQXNVR2V2WVN1bktITDl5X2pFY043Zk83bUJBN3M1ZHVtNjJDSHdFSmZvNGRvVU5zazhlVm5vMHMyWEszZVdTQllrdnJ3aHhHNUQ1akJfMXJfR3Vxa3RCWjFUUWFPX01LalUyd0E",
+            "ts": 1796323904.6305625
         }
     ]
 }
