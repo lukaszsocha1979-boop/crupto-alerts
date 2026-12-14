@@ -4,6 +4,7 @@ Main v1.3
 """
 
 import math
+from statistics import median
 
 from config import TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
 from tokens import TOKENS
@@ -11,7 +12,12 @@ from market import get_market
 from alerts import check_alerts
 from news import get_news
 from telegram_sender import send_message
-from storage import save_storage
+from storage import load_storage, save_storage
+
+# Odrzucamy odczyty różniące się ponad 10-krotnie od mediany
+# ostatnich 10 próbek. Chroni to historię i alerty przed błędną ceną z DEX.
+MAX_PRICE_RATIO = 10.0
+BASELINE_SAMPLES = 10
 
 
 def validate_market(market):
@@ -36,6 +42,40 @@ def validate_market(market):
             raise RuntimeError(f"{symbol}: cena musi być dodatnia i skończona.")
 
 
+def validate_price_changes(market, storage):
+    """Odrzuca skrajne skoki cen względem odpornej mediany historii."""
+
+    for symbol in TOKENS:
+        history = storage.get(symbol, {}).get("price_history", [])
+        if not isinstance(history, list):
+            continue
+
+        recent_prices = []
+        for entry in history[-BASELINE_SAMPLES:]:
+            try:
+                value = float(entry.get("price"))
+            except (AttributeError, TypeError, ValueError):
+                continue
+
+            if math.isfinite(value) and value > 0:
+                recent_prices.append(value)
+
+        if not recent_prices:
+            continue
+
+        reference_price = median(recent_prices)
+        current_price = float(market[symbol]["price"])
+        ratio = current_price / reference_price
+
+        if ratio > MAX_PRICE_RATIO or ratio < 1 / MAX_PRICE_RATIO:
+            raise RuntimeError(
+                f"{symbol}: odrzucono podejrzany odczyt ceny "
+                f"${current_price:.12g}; mediana ostatnich próbek "
+                f"${reference_price:.12g} (stosunek {ratio:.2f}x). "
+                "Historia i alerty nie zostały zaktualizowane."
+            )
+
+
 def main():
     try:
         print("🚀 Crypto Alerts start...")
@@ -47,6 +87,7 @@ def main():
 
         market = get_market()
         validate_market(market)
+        validate_price_changes(market, load_storage())
 
         messages = []
         alerts, pending_storage = check_alerts(market, persist=False)
